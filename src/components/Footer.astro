@@ -1,0 +1,100 @@
+---
+import { CONFIG } from '../config';
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="envios" class="mt-auto border-t border-slate-800/80 bg-slate-950/80">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:py-12">
+    <div class="mb-6 flex items-center gap-2.5">
+      <span class="h-5 w-1 rounded-full bg-gradient-to-b from-red-500 to-amber-500"></span>
+      <h2
+        class="text-lg font-bold tracking-tight text-white sm:text-xl"
+        style="font-family: var(--font-display);"
+      >
+        ¿Cómo comprar y envíos?
+      </h2>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      <!-- Ciudad de Guatemala -->
+      <div class="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-5">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-400 ring-1 ring-red-500/20">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white sm:text-base">Ciudad de Guatemala</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+          Entrega personal en puntos céntricos o envío con mensajería pago contra entrega.
+        </p>
+      </div>
+
+      <!-- Departamentos -->
+      <div class="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-5">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 ring-1 ring-amber-500/20">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+            <path d="M15 18H9" />
+            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+            <circle cx="17" cy="18" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white sm:text-base">Departamentos</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+          Envío seguro por Cargo Expreso / Forza Delivery (pago contra entrega disponible).
+        </p>
+      </div>
+
+      <!-- Condición de las piezas -->
+      <div class="rounded-2xl border border-slate-800/90 bg-slate-900/60 p-5">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white sm:text-base">Estado y Empaque</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+          Todas las piezas son sueltas (<em class="text-slate-300">loose</em>) en excelente estado de colección y se envían bien protegidas.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-800/70 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>© {currentYear} {CONFIG.STORE_NAME}. Todos los derechos reservados.</p>
+      <p>Catálogo en tiempo real • Selecciona tus piezas y pide por WhatsApp</p>
+    </div>
+  </div>
+</footer>
