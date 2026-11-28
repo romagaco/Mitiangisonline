@@ -29,10 +29,20 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Compute GitHub Pages URL and base path
+        id: pages-env
+        shell: bash
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.event.repository.name }}"
+          echo "SITE_URL=https://${OWNER,,}.github.io" >> "$GITHUB_ENV"
+          if [ "${REPO,,}" = "${OWNER,,}.github.io" ]; then
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/${REPO}" >> "$GITHUB_ENV"
+          fi
+
       - name: Build static site
-        env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}
         run: bun run build
 
       - name: Upload artifact
