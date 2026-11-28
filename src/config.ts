@@ -23,7 +23,7 @@ export const CONFIG = {
   SHEET_CSV_URL: `https://docs.google.com/spreadsheets/d/${SHEET_REFERENCE.SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_REFERENCE.SHEET_NAME)}`,
 
   /** Número de WhatsApp con código de país (Guatemala: 502 + 8 dígitos, sin signos ni espacios) */
-  WHATSAPP_NUMBER: '502XXXXXXXX',
+  WHATSAPP_NUMBER: '50242661562',
 
   /** Nombre visible de la tienda/colección */
   STORE_NAME: 'Colección 1/64 GT',

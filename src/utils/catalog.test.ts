@@ -33,10 +33,12 @@ describe('drive utils', () => {
 });
 
 describe('sheets utils', () => {
-  it('parses price strings cleanly', () => {
+  it('parses price strings cleanly in both dot and comma decimal formats', () => {
     expect(parsePrice('Q30.00')).toBe(30);
-    expect(parsePrice('Q 145.50')).toBe(145.5);
+    expect(parsePrice('Q20,00')).toBe(20);
+    expect(parsePrice('Q 145,50')).toBe(145.5);
     expect(parsePrice('Q1,200.00')).toBe(1200);
+    expect(parsePrice('Q1.200,50')).toBe(1200.5);
     expect(parsePrice('')).toBeNull();
   });
 

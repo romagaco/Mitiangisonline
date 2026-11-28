@@ -43,17 +43,39 @@ function normalizeHeader(header: string): string {
 }
 
 /**
- * Extrae el valor numérico de un precio en Quetzales (ej. "Q30.00", "Q 1,250.50", "45").
+ * Extrae el valor numérico de un precio en Quetzales.
+ * Soporta formato con punto decimal ("Q30.00", "Q 1,250.50") y
+ * formato regional con coma decimal ("Q20,00", "Q 1.250,50").
  */
 export function parsePrice(raw: string | undefined): number | null {
   if (!raw) return null;
-  const cleaned = raw
-    .replace(/[Qq$€]/g, '')
-    .replace(/,/g, '')
-    .replace(/\s+/g, '')
-    .trim();
-
+  let cleaned = raw.replace(/[Qq$€\s]/g, '').trim();
   if (!cleaned) return null;
+
+  const hasComma = cleaned.includes(',');
+  const hasDot = cleaned.includes('.');
+
+  if (hasComma && hasDot) {
+    // El último separador presente es el separador decimal
+    if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+    } else {
+      cleaned = cleaned.replace(/,/g, '');
+    }
+  } else if (hasComma) {
+    // Si termina en ,d o ,dd (ej. 20,00 o 20,5) es decimal; si no, es separador de miles
+    if (/,\d{1,2}$/.test(cleaned)) {
+      cleaned = cleaned.replace(',', '.');
+    } else {
+      cleaned = cleaned.replace(/,/g, '');
+    }
+  } else if (hasDot) {
+    // Si tiene múltiples puntos o patrón de miles (ej. 1.250), quitar puntos
+    if ((cleaned.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(cleaned)) {
+      cleaned = cleaned.replace(/\./g, '');
+    }
+  }
+
   const parsed = Number.parseFloat(cleaned);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
