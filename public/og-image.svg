@@ -14,7 +14,7 @@
   <circle cx="980" cy="140" r="260" fill="#ef4444" fill-opacity="0.12"/>
   <circle cx="220" cy="520" r="240" fill="#f59e0b" fill-opacity="0.10"/>
   <rect x="80" y="96" width="180" height="8" rx="4" fill="url(#accent)"/>
-  <text x="80" y="210" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="76" font-weight="800" letter-spacing="-1">Colección 1/64 GT</text>
+  <text x="80" y="210" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="76" font-weight="800" letter-spacing="-1">Tianguis Mixco</text>
   <text x="80" y="280" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500">Catálogo interactivo de autos a escala • Hot Wheels &amp; Matchbox</text>
   <rect x="80" y="345" width="520" height="64" rx="32" fill="#1e293b" stroke="#334155" stroke-width="2"/>
   <text x="118" y="388" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="600">Inventario en tiempo real • Envíos a toda Guatemala</text>

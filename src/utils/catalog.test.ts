@@ -89,6 +89,19 @@ describe('sheets utils', () => {
     expect(cars[1].price).toBe(35);
   });
 
+  it('detects price column even when its header is blank and summary columns exist', () => {
+    const csv = [
+      '"marca","modelo","año de producción ","","foto de drive","Estado","","Total estimado","Q2.880,00"',
+      '"Hot Wheels (Jeep)","\'57 Jeep FC","2022 (modelo 1957)","Q20,00","https://drive.google.com/file/d/ID1/view","Inventario","","Total en inventario","89"',
+      '"Hot Wheels (Porsche)","Porsche 911","2024","Q30,00","https://drive.google.com/file/d/ID2/view","Vendido","","",""',
+    ].join('\n');
+
+    const cars = parseCatalogCsv(csv);
+    expect(cars).toHaveLength(1);
+    expect(cars[0].model).toBe("'57 Jeep FC");
+    expect(cars[0].price).toBe(20);
+  });
+
   it('throws descriptive error if HTML is returned instead of CSV', () => {
     expect(() =>
       parseCatalogCsv('<!DOCTYPE html><html><body>Sign in</body></html>')

@@ -132,18 +132,58 @@ function isIgnoredSummaryOrEmptyRow(values: string[]): boolean {
 }
 
 /**
- * Busca un valor de columna usando posibles nombres normalizados.
+ * Busca el índice de una columna usando posibles nombres normalizados.
  */
-function getField(
-  row: Record<string, string>,
-  candidates: string[]
-): string {
+function findColumnIndex(headers: string[], candidates: string[]): number {
   for (const key of candidates) {
-    if (key in row && row[key] !== undefined) {
-      return String(row[key]).trim();
+    const idx = headers.indexOf(key);
+    if (idx !== -1) return idx;
+  }
+  return -1;
+}
+
+/**
+ * Si la columna de precio perdió su encabezado (celda vacía en Google Sheets),
+ * la detecta automáticamente buscando la columna sin asignar cuyos valores
+ * parezcan precios en Quetzales (ej. "Q20,00" o "25.00").
+ */
+function inferPriceColumnIndex(
+  dataRows: string[][],
+  headers: string[],
+  usedIndices: Set<number>
+): number {
+  const sampleRows = dataRows.slice(0, 30);
+  let bestIdx = -1;
+  let bestScore = 0;
+
+  for (let col = 0; col < headers.length; col++) {
+    if (usedIndices.has(col)) continue;
+    // Priorizar columnas sin encabezado o no reconocidas
+    let currencyOrDecimalMatches = 0;
+    let numericMatches = 0;
+
+    for (const row of sampleRows) {
+      const val = String(row[col] ?? '').trim();
+      if (!val) continue;
+      if (parsePrice(val) !== null) {
+        numericMatches++;
+        if (/^[Qq$€]\s*\d/.test(val) || /^\d+[.,]\d{1,2}$/.test(val)) {
+          currencyOrDecimalMatches++;
+        }
+      }
+    }
+
+    const headerBonus = headers[col] === '' ? 2 : 0;
+    const score =
+      currencyOrDecimalMatches * 4 + numericMatches + (numericMatches > 0 ? headerBonus : 0);
+
+    if (numericMatches > 0 && score > bestScore) {
+      bestScore = score;
+      bestIdx = col;
     }
   }
-  return '';
+
+  return bestIdx;
 }
 
 /**
@@ -160,10 +200,9 @@ export function parseCatalogCsv(csvText: string): CarItem[] {
     );
   }
 
-  const parsed = Papa.parse<Record<string, string>>(trimmed, {
-    header: true,
+  const parsed = Papa.parse<string[]>(trimmed, {
+    header: false,
     skipEmptyLines: false,
-    transformHeader: normalizeHeader,
   });
 
   if (parsed.errors.length > 0 && parsed.data.length === 0) {
@@ -172,38 +211,64 @@ export function parseCatalogCsv(csvText: string): CarItem[] {
     );
   }
 
+  const rows = parsed.data;
+  if (rows.length <= 1) return [];
+
+  const headers = rows[0].map((h) => normalizeHeader(String(h ?? '')));
+  const dataRows = rows.slice(1);
+
+  const statusIdx = findColumnIndex(headers, ['estado', 'status', 'disponibilidad']);
+  const brandIdx = findColumnIndex(headers, ['marca', 'brand']);
+  const modelIdx = findColumnIndex(headers, ['modelo', 'model', 'nombre']);
+  const yearIdx = findColumnIndex(headers, [
+    'ano de produccion',
+    'año de produccion',
+    'ano',
+    'year',
+  ]);
+  const driveIdx = findColumnIndex(headers, [
+    'foto de drive',
+    'foto',
+    'imagen',
+    'image',
+  ]);
+
+  let priceIdx = findColumnIndex(headers, [
+    'precio sugerido quetzales',
+    'precio sugerido',
+    'precio',
+    'price',
+  ]);
+  if (priceIdx === -1) {
+    priceIdx = headers.findIndex((h) => h.includes('precio') || h.includes('price'));
+  }
+  if (priceIdx === -1) {
+    const usedIndices = new Set(
+      [statusIdx, brandIdx, modelIdx, yearIdx, driveIdx].filter((i) => i !== -1)
+    );
+    priceIdx = inferPriceColumnIndex(dataRows, headers, usedIndices);
+  }
+
   const items: CarItem[] = [];
 
-  parsed.data.forEach((row, index) => {
-    const values = Object.values(row).map((v) => String(v ?? ''));
+  dataRows.forEach((row, index) => {
+    const values = row.map((v) => String(v ?? ''));
     if (isIgnoredSummaryOrEmptyRow(values)) return;
 
-    const statusRaw = getField(row, ['estado', 'status', 'disponibilidad']);
+    const getCell = (idx: number): string =>
+      idx >= 0 && idx < values.length ? values[idx].trim() : '';
+
+    const statusRaw = getCell(statusIdx);
     const normalizedStatus = statusRaw.trim().toLowerCase();
 
     // Regla crítica: mostrar únicamente los autos cuyo Estado sea exactamente "inventario"
     if (normalizedStatus !== 'inventario') return;
 
-    const rawBrand = getField(row, ['marca', 'brand']);
-    const model = getField(row, ['modelo', 'model', 'nombre']);
-    const year = getField(row, [
-      'ano de produccion',
-      'año de produccion',
-      'ano',
-      'year',
-    ]);
-    const priceRaw = getField(row, [
-      'precio sugerido quetzales',
-      'precio sugerido',
-      'precio',
-      'price',
-    ]);
-    const driveUrl = getField(row, [
-      'foto de drive',
-      'foto',
-      'imagen',
-      'image',
-    ]);
+    const rawBrand = getCell(brandIdx);
+    const model = getCell(modelIdx);
+    const year = getCell(yearIdx);
+    const priceRaw = getCell(priceIdx);
+    const driveUrl = getCell(driveIdx);
 
     if (!model && !rawBrand) return;
 

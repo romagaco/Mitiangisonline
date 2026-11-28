@@ -26,11 +26,11 @@ export const CONFIG = {
   WHATSAPP_NUMBER: '50242661562',
 
   /** Nombre visible de la tienda/colección */
-  STORE_NAME: 'Colección 1/64 GT',
+  STORE_NAME: 'Tianguis Mixco',
 
   /** Descripción corta para SEO y vista previa en WhatsApp / Facebook */
   STORE_DESCRIPTION:
-    'Catálogo interactivo de autos a escala 1/64 (Hot Wheels y Matchbox) con inventario en tiempo real. Envíos a toda Guatemala y pago contra entrega.',
+    'Tianguis Mixco — Catálogo interactivo de autos a escala 1/64 (Hot Wheels y Matchbox) con inventario en tiempo real. Envíos a toda Guatemala y pago contra entrega.',
 
   /** Muestra u oculta los precios globalmente en tarjetas, modal y carrito */
   SHOW_PRICES: true,
