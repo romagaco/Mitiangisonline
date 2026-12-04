@@ -26,13 +26,13 @@ const ogImageUrl = Astro.site
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0b1120" />
+    <meta name="theme-color" content="#F7F8FA" />
 
     <!-- SEO -->
     <title>{title}</title>
@@ -60,17 +60,12 @@ const ogImageUrl = Astro.site
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0b1120] text-slate-100 antialiased selection:bg-red-500/30 selection:text-white">
-    <div class="relative min-h-dvh flex flex-col">
-      <!-- Sutil resplandor superior estilo motorsport -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(239,68,68,0.14),_transparent_65%)]"
-      ></div>
+  <body class="bg-[#F7F8FA] text-[#14171C] antialiased selection:bg-[#D92B2B]/15 selection:text-[#14171C]">
+    <div class="relative flex min-h-dvh flex-col">
       <slot />
     </div>
   </body>

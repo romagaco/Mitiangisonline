@@ -1,84 +1,146 @@
 ---
 // Contenedor principal interactivo del catálogo:
-// filtros, buscador, grid responsivo, skeleton loader, lightbox y carrito WhatsApp.
+// hero buscador, filtros por marca, orden, grid responsivo, skeleton loader, lightbox y carrito WhatsApp.
 ---
 
 <section class="relative pb-28">
-  <!-- Barra Sticky de Búsqueda, Orden y Filtros por Marca -->
-  <div
-    class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/90 backdrop-blur-xl"
-  >
-    <div class="mx-auto max-w-7xl px-4 py-3">
-      <!-- Fila 1: Buscador + Selector de Orden -->
-      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-        <div class="relative flex-1">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Buscar modelo, marca, año o #pieza..."
-            autocomplete="off"
-            class="w-full rounded-xl border border-slate-700/80 bg-slate-900/90 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 transition focus:border-red-500/70 focus:outline-none focus:ring-2 focus:ring-red-500/20"
-          />
-        </div>
+  <!-- Hero enfocado en búsqueda -->
+  <div class="border-b border-[#E3E6EC] bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-11">
+      <h1
+        class="text-3xl font-bold tracking-tight text-[#14171C] sm:text-4xl"
+        style="font-family: var(--font-display);"
+      >
+        ¿Qué pieza buscas hoy?
+      </h1>
+      <p class="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A6270] sm:text-base">
+        Explora nuestro inventario 1/64 en tiempo real. Busca por modelo, marca, año o número de pieza.
+      </p>
 
-        <div class="flex items-center gap-2">
-          <label for="sort-select" class="sr-only">Ordenar por</label>
-          <select
-            id="sort-select"
-            class="w-full rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition focus:border-red-500/70 focus:outline-none focus:ring-2 focus:ring-red-500/20 sm:w-52"
+      <!-- Barra de búsqueda protagonista -->
+      <div class="group relative mx-auto mt-6 max-w-2xl">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5A6270] transition-colors group-focus-within:text-[#D92B2B]"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Ej. Porsche 911, Civic, Nissan GT-R, Matchbox..."
+          autocomplete="off"
+          class="h-13 w-full rounded-2xl border-2 border-[#E3E6EC] bg-[#F7F8FA] pl-12 pr-20 text-sm font-medium text-[#14171C] placeholder-[#7B8391] transition focus:border-[#14171C] focus:bg-white focus:outline-none focus:shadow-lg focus:shadow-black/5 sm:h-14 sm:text-base [&::-webkit-search-cancel-button]:hidden"
+        />
+
+        <div class="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
+          <button
+            id="clear-search-btn"
+            type="button"
+            aria-label="Limpiar búsqueda"
+            class="hidden h-7 w-7 items-center justify-center rounded-lg bg-[#E3E6EC] text-[#14171C] transition hover:bg-[#14171C] hover:text-white"
           >
-            <option value="default">Orden: Por defecto</option>
-            <option value="price-asc">Precio: Menor a mayor</option>
-            <option value="price-desc">Precio: Mayor a menor</option>
-            <option value="az">Nombre: A - Z</option>
-          </select>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-3.5 w-3.5"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <kbd
+            id="search-kbd-hint"
+            class="hidden rounded-lg border border-[#D5DAE2] bg-white px-2 py-0.5 text-xs font-semibold text-[#5A6270] sm:inline-flex"
+            title="Presiona / para buscar"
+          >
+            /
+          </kbd>
         </div>
       </div>
 
-      <!-- Fila 2: Chips/Pills de filtro por marca (scroll horizontal en móvil) -->
+      <!-- Sugerencias rápidas para invitar a buscar -->
+      <div
+        id="quick-search-chips"
+        class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+      >
+        <span class="mr-1 text-xs font-medium text-[#5A6270]">Búsquedas rápidas:</span>
+        {
+          ['Porsche', 'Nissan', 'Honda', 'Ferrari', 'Matchbox', '2024'].map((term) => (
+            <button
+              type="button"
+              data-quick-search={term}
+              class="quick-search-chip rounded-full border border-[#E3E6EC] bg-[#F7F8FA] px-3 py-1 text-xs font-medium text-[#14171C] transition hover:border-[#14171C] hover:bg-white"
+            >
+              {term}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Sticky de Filtros por Marca y Orden -->
+  <div class="sticky top-0 z-30 border-b border-[#E3E6EC] bg-[#F7F8FA]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <!-- Chips/Pills de filtro por marca -->
       <div
         id="brand-chips"
         role="tablist"
         aria-label="Filtrar por marca"
-        class="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pb-0.5"
+        class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0"
       >
         <button
           type="button"
           data-brand="Todos"
-          class="brand-chip shrink-0 rounded-full border border-red-500 bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white transition"
+          class="brand-chip shrink-0 rounded-full border border-[#14171C] bg-[#14171C] px-3.5 py-1.5 text-xs font-semibold text-white transition"
         >
           Todos
         </button>
+      </div>
+
+      <!-- Selector de Orden -->
+      <div class="flex shrink-0 items-center justify-end gap-2">
+        <label for="sort-select" class="sr-only">Ordenar por</label>
+        <select
+          id="sort-select"
+          class="w-full rounded-xl border border-[#E3E6EC] bg-white px-3.5 py-2 text-xs font-semibold text-[#14171C] transition hover:border-[#C7CDD8] focus:border-[#14171C] focus:outline-none sm:w-48 sm:text-sm"
+        >
+          <option value="default">Orden: Por defecto</option>
+          <option value="price-asc">Precio: Menor a mayor</option>
+          <option value="price-desc">Precio: Mayor a menor</option>
+          <option value="az">Nombre: A - Z</option>
+        </select>
       </div>
     </div>
   </div>
 
   <!-- Contenido principal -->
-  <div class="mx-auto max-w-7xl px-4 pt-5 sm:pt-6">
+  <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-7">
     <!-- Barra de resultados activos -->
     <div
       id="results-meta"
-      class="mb-4 hidden flex-wrap items-center justify-between gap-2 text-xs text-slate-400 sm:text-sm"
+      class="mb-4 hidden flex-wrap items-center justify-between gap-2 text-xs text-[#5A6270] sm:text-sm"
     >
-      <p id="results-count-label"></p>
+      <p id="results-count-label" class="font-medium"></p>
       <button
         id="clear-filters-btn"
         type="button"
-        class="hidden font-medium text-amber-400 transition hover:text-amber-300"
+        class="hidden font-semibold text-[#D92B2B] transition hover:underline"
       >
         Limpiar filtros
       </button>
@@ -87,18 +149,18 @@
     <!-- Skeleton Loader -->
     <div
       id="skeleton-grid"
-      class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
+      class="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
       aria-label="Cargando catálogo"
     >
       {
         Array.from({ length: 8 }).map(() => (
-          <div class="overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/70">
+          <div class="overflow-hidden rounded-2xl border border-[#E3E6EC] bg-white">
             <div class="aspect-[4/5] w-full skeleton-shimmer" />
-            <div class="space-y-2.5 p-3 sm:p-4">
+            <div class="space-y-2.5 p-3.5 sm:p-4">
               <div class="h-3 w-1/3 rounded skeleton-shimmer" />
               <div class="h-4 w-5/6 rounded skeleton-shimmer" />
               <div class="h-3 w-1/2 rounded skeleton-shimmer" />
-              <div class="pt-2 flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-2 pt-2">
                 <div class="h-5 w-16 rounded skeleton-shimmer" />
                 <div class="h-9 w-24 rounded-xl skeleton-shimmer" />
               </div>
@@ -111,10 +173,10 @@
     <!-- Estado de Error -->
     <div
       id="error-state"
-      class="mx-auto hidden max-w-lg rounded-2xl border border-red-500/30 bg-red-950/20 p-6 text-center sm:p-8"
+      class="mx-auto hidden max-w-lg rounded-2xl border border-[#D92B2B]/25 bg-white p-6 text-center sm:p-8"
     >
       <div
-        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/15 text-red-400"
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#D92B2B]/10 text-[#D92B2B]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -132,14 +194,19 @@
           <line x1="12" x2="12.01" y1="16" y2="16" />
         </svg>
       </div>
-      <h2 class="text-lg font-bold text-white">No pudimos cargar el inventario</h2>
-      <p id="error-message" class="mt-2 text-sm text-slate-300">
+      <h2
+        class="text-lg font-bold text-[#14171C]"
+        style="font-family: var(--font-display);"
+      >
+        No pudimos cargar el inventario
+      </h2>
+      <p id="error-message" class="mt-2 text-sm text-[#5A6270]">
         Verifica tu conexión a internet o que la hoja de Google Sheets esté publicada como CSV.
       </p>
       <button
         id="retry-btn"
         type="button"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500"
+        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D92B2B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B82020]"
       >
         Reintentar
       </button>
@@ -148,18 +215,21 @@
     <!-- Estado Vacío (sin coincidencias) -->
     <div
       id="empty-state"
-      class="mx-auto hidden max-w-md rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center"
+      class="mx-auto hidden max-w-md rounded-2xl border border-[#E3E6EC] bg-white p-8 text-center"
     >
-      <p class="text-base font-semibold text-white">
-        No encontramos autos con ese filtro
+      <p
+        class="text-base font-bold text-[#14171C]"
+        style="font-family: var(--font-display);"
+      >
+        Sin coincidencias para esa búsqueda
       </p>
-      <p class="mt-1.5 text-sm text-slate-400">
-        Prueba buscando otro modelo o limpia los filtros activos.
+      <p class="mt-1.5 text-sm text-[#5A6270]">
+        Prueba con otro modelo, marca o limpia los filtros activos para ver todo el catálogo.
       </p>
       <button
         id="empty-reset-btn"
         type="button"
-        class="mt-5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:border-amber-500/50 hover:text-amber-300"
+        class="mt-5 rounded-xl bg-[#14171C] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D92B2B]"
       >
         Ver todos los autos
       </button>
@@ -168,7 +238,7 @@
     <!-- Grid de Autos -->
     <div
       id="cars-grid"
-      class="hidden grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
+      class="hidden grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
     >
     </div>
   </div>
@@ -182,21 +252,21 @@
       <button
         id="open-cart-btn"
         type="button"
-        class="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-600 px-4 py-3.5 text-white shadow-2xl shadow-emerald-950/80 transition hover:bg-emerald-500 active:scale-[0.99]"
+        class="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#14171C] px-4 py-3.5 text-white shadow-2xl shadow-black/25 transition hover:bg-[#1E222A] active:scale-[0.99]"
       >
         <div class="flex items-center gap-3">
           <span
             id="floating-cart-count"
-            class="flex h-8 min-w-8 items-center justify-center rounded-xl bg-white/20 px-2 text-sm font-extrabold"
+            class="flex h-8 min-w-8 items-center justify-center rounded-xl bg-emerald-500 px-2 text-sm font-bold text-white"
           >
             0
           </span>
           <div class="text-left">
             <p class="text-sm font-bold leading-tight">Mi Selección</p>
-            <p id="floating-cart-subtotal" class="text-xs text-emerald-100"></p>
+            <p id="floating-cart-subtotal" class="text-xs text-slate-300"></p>
           </div>
         </div>
-        <span class="inline-flex items-center gap-1.5 text-sm font-bold">
+        <span class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
           <span>Ver pedido</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -222,17 +292,17 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-3 backdrop-blur-md sm:p-6"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#14171C]/65 p-3 backdrop-blur-sm sm:p-6"
   >
     <div
       id="lightbox-card"
-      class="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900 shadow-2xl sm:flex-row"
+      class="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#E3E6EC] bg-white shadow-2xl sm:flex-row"
     >
       <button
         id="lightbox-close-btn"
         type="button"
         aria-label="Cerrar vista ampliada"
-        class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/80 text-slate-200 ring-1 ring-white/15 backdrop-blur transition hover:bg-red-600 hover:text-white"
+        class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#E3E6EC] bg-white/90 text-[#14171C] backdrop-blur transition hover:bg-[#14171C] hover:text-white"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -250,7 +320,7 @@
       </button>
 
       <!-- Imagen HD -->
-      <div class="relative flex aspect-square w-full shrink-0 items-center justify-center bg-slate-950 sm:aspect-auto sm:w-3/5">
+      <div class="relative flex aspect-square w-full shrink-0 items-center justify-center bg-[#EFF1F5] sm:aspect-auto sm:w-3/5">
         <img
           id="lightbox-image"
           src=""
@@ -264,35 +334,39 @@
       <!-- Detalles y Acciones -->
       <div class="flex flex-1 flex-col justify-between overflow-y-auto p-5 sm:p-6">
         <div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 pr-8">
             <span
               id="lightbox-ref"
-              class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-bold text-amber-400 ring-1 ring-slate-700"
+              class="rounded-md border border-[#E3E6EC] bg-[#F7F8FA] px-2.5 py-1 text-xs font-bold text-[#14171C]"
             ></span>
             <span
               id="lightbox-brand"
-              class="rounded-md bg-red-500/15 px-2.5 py-1 text-xs font-semibold text-red-300 ring-1 ring-red-500/25"
+              class="rounded-md bg-[#D92B2B]/10 px-2.5 py-1 text-xs font-semibold text-[#D92B2B]"
             ></span>
           </div>
 
           <h3
             id="lightbox-title"
-            class="mt-3 text-xl font-bold leading-snug text-white"
+            class="mt-3 text-xl font-bold leading-snug text-[#14171C]"
             style="font-family: var(--font-display);"
           ></h3>
 
-          <dl class="mt-4 space-y-2 border-t border-slate-800 pt-4 text-sm">
+          <dl class="mt-4 space-y-2.5 border-t border-[#E3E6EC] pt-4 text-sm">
             <div class="flex justify-between gap-3">
-              <dt class="text-slate-400">Fabricante</dt>
-              <dd id="lightbox-manufacturer" class="font-medium text-slate-200 text-right"></dd>
+              <dt class="text-[#5A6270]">Fabricante</dt>
+              <dd id="lightbox-manufacturer" class="text-right font-semibold text-[#14171C]"></dd>
             </div>
             <div class="flex justify-between gap-3">
-              <dt class="text-slate-400">Año / Edición</dt>
-              <dd id="lightbox-year" class="font-medium text-slate-200 text-right"></dd>
+              <dt class="text-[#5A6270]">Año / Edición</dt>
+              <dd id="lightbox-year" class="text-right font-semibold text-[#14171C]"></dd>
             </div>
             <div id="lightbox-price-row" class="flex justify-between gap-3">
-              <dt class="text-slate-400">Precio sugerido</dt>
-              <dd id="lightbox-price" class="text-base font-extrabold text-amber-400 text-right"></dd>
+              <dt class="text-[#5A6270]">Precio</dt>
+              <dd
+                id="lightbox-price"
+                class="text-right text-lg font-bold text-[#14171C]"
+                style="font-family: var(--font-display);"
+              ></dd>
             </div>
           </dl>
         </div>
@@ -309,9 +383,9 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-600/15 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
           >
-            Consultar solo esta pieza por WhatsApp
+            Consultar esta pieza por WhatsApp
           </a>
         </div>
       </div>
@@ -324,30 +398,30 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="cart-modal-title"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/80 backdrop-blur-sm sm:items-center sm:p-4"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-[#14171C]/60 backdrop-blur-sm sm:items-center sm:p-4"
   >
     <div
       id="cart-sheet"
-      class="flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-slate-700/80 bg-slate-900 shadow-2xl sm:rounded-3xl"
+      class="flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E3E6EC] bg-white shadow-2xl sm:rounded-3xl"
     >
       <!-- Header Drawer -->
-      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+      <div class="flex items-center justify-between border-b border-[#E3E6EC] px-5 py-4">
         <div>
           <h3
             id="cart-modal-title"
-            class="text-lg font-bold text-white"
+            class="text-lg font-bold text-[#14171C]"
             style="font-family: var(--font-display);"
           >
             Mi Selección
           </h3>
-          <p id="cart-modal-subtitle" class="text-xs text-slate-400"></p>
+          <p id="cart-modal-subtitle" class="text-xs text-[#5A6270]"></p>
         </div>
 
         <div class="flex items-center gap-2">
           <button
             id="cart-clear-btn"
             type="button"
-            class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
+            class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#5A6270] transition hover:bg-[#F7F8FA] hover:text-[#D92B2B]"
           >
             Vaciar
           </button>
@@ -355,7 +429,7 @@
             id="cart-close-btn"
             type="button"
             aria-label="Cerrar resumen"
-            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            class="flex h-8 w-8 items-center justify-center rounded-full border border-[#E3E6EC] bg-[#F7F8FA] text-[#14171C] transition hover:bg-[#14171C] hover:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -375,14 +449,18 @@
       </div>
 
       <!-- Lista de piezas -->
-      <ul id="cart-items-list" class="flex-1 divide-y divide-slate-800/80 overflow-y-auto px-5 py-2">
+      <ul id="cart-items-list" class="flex-1 divide-y divide-[#E3E6EC] overflow-y-auto px-5 py-2">
       </ul>
 
       <!-- Footer Drawer + Botón WhatsApp -->
-      <div class="border-t border-slate-800 bg-slate-950/60 p-5">
+      <div class="border-t border-[#E3E6EC] bg-[#F7F8FA] p-5">
         <div id="cart-total-row" class="mb-4 flex items-center justify-between">
-          <span class="text-sm font-medium text-slate-300">Total estimado</span>
-          <span id="cart-total-amount" class="text-xl font-extrabold text-amber-400"></span>
+          <span class="text-sm font-medium text-[#5A6270]">Total estimado</span>
+          <span
+            id="cart-total-amount"
+            class="text-xl font-bold text-[#14171C]"
+            style="font-family: var(--font-display);"
+          ></span>
         </div>
 
         <a
@@ -390,7 +468,7 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-900/40 transition hover:bg-emerald-500 active:scale-[0.99]"
+          class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-5 py-3.5 text-base font-bold text-white transition hover:bg-emerald-700 active:scale-[0.99]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -403,7 +481,7 @@
           </svg>
           <span>Pedir por WhatsApp</span>
         </a>
-        <p class="mt-2.5 text-center text-[11px] text-slate-400">
+        <p class="mt-2.5 text-center text-[11px] text-[#5A6270]">
           Se abrirá WhatsApp con tu lista prellenada para confirmar disponibilidad.
         </p>
       </div>
@@ -429,6 +507,9 @@
   // Referencias al DOM
   const availableCountText = document.getElementById('available-count-text');
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  const searchKbdHint = document.getElementById('search-kbd-hint');
+  const quickSearchChips = document.getElementById('quick-search-chips');
   const sortSelect = document.getElementById('sort-select') as HTMLSelectElement | null;
   const brandChipsEl = document.getElementById('brand-chips');
   const resultsMeta = document.getElementById('results-meta');
@@ -474,6 +555,18 @@
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  }
+
+  function syncSearchControls(): void {
+    const hasQuery = searchQuery.trim().length > 0;
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle('hidden', !hasQuery);
+      clearSearchBtn.classList.toggle('flex', hasQuery);
+    }
+    if (searchKbdHint) {
+      searchKbdHint.classList.toggle('sm:inline-flex', !hasQuery);
+      searchKbdHint.classList.toggle('hidden', hasQuery);
+    }
   }
 
   function loadStoredSelection(): number[] {
@@ -551,8 +644,8 @@
         const isActive = brand === activeBrand;
         const count = brand === 'Todos' ? allCars.length : counts.get(brand) ?? 0;
         const activeClasses = isActive
-          ? 'border-red-500 bg-red-600 text-white shadow-sm shadow-red-600/30'
-          : 'border-slate-700/80 bg-slate-900/90 text-slate-300 hover:border-slate-500 hover:text-white';
+          ? 'border-[#14171C] bg-[#14171C] text-white'
+          : 'border-[#E3E6EC] bg-white text-[#14171C] hover:border-[#14171C]';
 
         return `
           <button
@@ -562,7 +655,7 @@
           >
             <span>${escapeHtml(brand)}</span>
             <span class="rounded-full px-1.5 py-0.2 text-[10px] ${
-              isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
+              isActive ? 'bg-white/20 text-white' : 'bg-[#F7F8FA] text-[#5A6270]'
             }">${count}</span>
           </button>
         `;
@@ -638,30 +731,30 @@
       .map((car) => {
         const isSelected = selectedIds.has(car.id);
         const priceHtml = CONFIG.SHOW_PRICES
-          ? `<p class="text-base font-extrabold tracking-tight text-amber-400 sm:text-lg">${escapeHtml(
+          ? `<p class="text-base font-bold tracking-tight text-[#14171C] sm:text-lg" style="font-family: var(--font-display);">${escapeHtml(
               formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
             )}</p>`
           : '';
 
         const btnClasses = isSelected
-          ? 'border-emerald-500/60 bg-emerald-600 text-white hover:bg-emerald-500'
-          : 'border-slate-700 bg-slate-800/90 text-slate-100 hover:border-red-500/60 hover:bg-red-600 hover:text-white';
+          ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+          : 'border-[#E3E6EC] bg-[#F7F8FA] text-[#14171C] hover:border-[#14171C] hover:bg-[#14171C] hover:text-white';
 
-        const btnLabel = isSelected ? '✓ Seleccionado' : '+ Seleccionar';
+        const btnLabel = isSelected ? '✓ En tu selección' : '+ Agregar';
 
         return `
           <article
             class="group flex flex-col overflow-hidden rounded-2xl border ${
               isSelected
-                ? 'border-emerald-500/50 ring-1 ring-emerald-500/30'
-                : 'border-slate-800/90 hover:border-slate-700'
-            } bg-slate-900/80 transition duration-200 hover:shadow-xl hover:shadow-black/40"
+                ? 'border-emerald-600/60 ring-1 ring-emerald-600/20'
+                : 'border-[#E3E6EC] hover:border-[#C7CDD8]'
+            } bg-white transition-colors duration-150"
           >
             <button
               type="button"
               data-open-lightbox="${car.id}"
               aria-label="Ver detalles de ${escapeHtml(car.model)}"
-              class="relative aspect-[4/5] w-full overflow-hidden bg-slate-950 text-left focus:outline-none"
+              class="relative aspect-[4/5] w-full overflow-hidden bg-[#EFF1F5] text-left focus:outline-none"
             >
               <img
                 src="${escapeHtml(car.imageUrl)}"
@@ -670,32 +763,32 @@
                 decoding="async"
                 referrerpolicy="no-referrer"
                 data-fallback-img="true"
-                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
               />
-              <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-1.5 p-2 sm:p-2.5">
-                <span class="rounded-lg bg-slate-950/85 px-2 py-0.5 text-[11px] font-bold text-amber-400 ring-1 ring-white/10 backdrop-blur-sm">
+              <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-1.5 p-2.5">
+                <span class="rounded-md border border-black/5 bg-white/95 px-2 py-0.5 text-[11px] font-bold text-[#14171C]">
                   ${escapeHtml(car.ref)}
                 </span>
-                <span class="max-w-[65%] truncate rounded-lg bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-slate-200 ring-1 ring-white/10 backdrop-blur-sm">
+                <span class="max-w-[65%] truncate rounded-md bg-[#14171C]/85 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                   ${escapeHtml(car.vehicleBrand)}
                 </span>
               </div>
-              <div class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-slate-950/75 p-1.5 text-slate-300 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><path d="m15 3 6 6m0-6-6 6M9 21l-6-6m0 6 6-6"/></svg>
-              </div>
             </button>
 
-            <div class="flex flex-1 flex-col justify-between p-3 sm:p-3.5">
+            <div class="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
               <div>
-                <h3 class="line-clamp-2 text-xs font-bold leading-snug text-white sm:text-sm">
+                <h3
+                  class="line-clamp-2 text-sm font-bold leading-snug text-[#14171C] sm:text-[15px]"
+                  style="font-family: var(--font-display);"
+                >
                   ${escapeHtml(car.model)}
                 </h3>
-                <p class="mt-1 truncate text-[11px] text-slate-400 sm:text-xs">
+                <p class="mt-1 truncate text-xs text-[#5A6270]">
                   ${escapeHtml(car.year)}
                 </p>
               </div>
 
-              <div class="mt-3 flex flex-col gap-2">
+              <div class="mt-3.5 flex flex-col gap-2.5">
                 ${priceHtml}
                 <button
                   type="button"
@@ -731,7 +824,7 @@
     if (floatingCartBar && floatingCartCount && floatingCartSubtotal) {
       floatingCartCount.textContent = String(count);
       floatingCartSubtotal.textContent = CONFIG.SHOW_PRICES
-        ? `Subtotal estimado: ${formatPrice(subtotal, CONFIG.CURRENCY_SYMBOL)}`
+        ? `Total estimado: ${formatPrice(subtotal, CONFIG.CURRENCY_SYMBOL)}`
         : `${count} ${count === 1 ? 'pieza elegida' : 'piezas elegidas'}`;
 
       if (count > 0) {
@@ -763,7 +856,7 @@
       cartItemsList.innerHTML = selectedCars
         .map((car) => {
           const priceStr = CONFIG.SHOW_PRICES
-            ? `<p class="text-xs font-bold text-amber-400">${escapeHtml(
+            ? `<p class="text-xs font-bold text-[#14171C]">${escapeHtml(
                 formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
               )}</p>`
             : '';
@@ -775,22 +868,21 @@
                 alt="${escapeHtml(car.model)}"
                 referrerpolicy="no-referrer"
                 data-cart-img="true"
-                class="h-14 w-14 shrink-0 rounded-xl bg-slate-950 object-cover ring-1 ring-slate-800"
+                class="h-14 w-14 shrink-0 rounded-xl border border-[#E3E6EC] bg-[#EFF1F5] object-cover"
               />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-amber-400">${escapeHtml(car.ref)}</span>
-                  <span class="text-[11px] text-slate-500">•</span>
-                  <span class="truncate text-[11px] text-slate-400">${escapeHtml(car.vehicleBrand)}</span>
+                  <span class="text-[11px] font-bold text-[#D92B2B]">${escapeHtml(car.ref)}</span>
+                  <span class="truncate text-[11px] text-[#5A6270]">${escapeHtml(car.vehicleBrand)}</span>
                 </div>
-                <p class="truncate text-sm font-semibold text-white">${escapeHtml(car.model)}</p>
+                <p class="truncate text-sm font-semibold text-[#14171C]">${escapeHtml(car.model)}</p>
                 ${priceStr}
               </div>
               <button
                 type="button"
                 data-remove-cart="${car.id}"
                 aria-label="Quitar ${escapeHtml(car.model)}"
-                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-500/15 hover:text-red-400"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5A6270] transition hover:bg-[#D92B2B]/10 hover:text-[#D92B2B]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
               </button>
@@ -815,11 +907,11 @@
     if (!lightboxToggleBtn) return;
     const isSelected = selectedIds.has(car.id);
     lightboxToggleBtn.textContent = isSelected
-      ? '✓ En mi selección (Quitar)'
+      ? '✓ En tu selección (Quitar)'
       : '+ Agregar a mi selección';
     lightboxToggleBtn.className = isSelected
-      ? 'w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-500'
-      : 'w-full rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-500';
+      ? 'w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700'
+      : 'w-full rounded-xl bg-[#14171C] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#D92B2B]';
   }
 
   function openLightbox(carId: number): void {
@@ -897,6 +989,7 @@
     activeBrand = 'Todos';
     searchQuery = '';
     if (searchInput) searchInput.value = '';
+    syncSearchControls();
     buildBrandChips();
     renderGrid();
   }
@@ -949,6 +1042,30 @@
   // Event Listeners
   searchInput?.addEventListener('input', (e) => {
     searchQuery = (e.target as HTMLInputElement).value;
+    syncSearchControls();
+    renderGrid();
+  });
+
+  clearSearchBtn?.addEventListener('click', () => {
+    searchQuery = '';
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    syncSearchControls();
+    renderGrid();
+  });
+
+  quickSearchChips?.addEventListener('click', (e) => {
+    const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-quick-search]');
+    if (!chip) return;
+    const term = chip.dataset.quickSearch || '';
+    searchQuery = term;
+    if (searchInput) {
+      searchInput.value = term;
+      searchInput.focus();
+    }
+    syncSearchControls();
     renderGrid();
   });
 
@@ -1020,8 +1137,20 @@
     if (Number.isFinite(id)) toggleSelection(id);
   });
 
-  // Cerrar modales con Escape
+  // Atajos de teclado: "/" enfoca el buscador, "Escape" cierra modales
   window.addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA' &&
+      document.activeElement?.tagName !== 'SELECT' &&
+      activeLightboxCarId === null
+    ) {
+      e.preventDefault();
+      searchInput?.focus();
+      return;
+    }
+
     if (e.key === 'Escape') {
       if (activeLightboxCarId !== null) closeLightbox();
       else closeCartModal();
