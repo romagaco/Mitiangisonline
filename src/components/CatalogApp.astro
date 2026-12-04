@@ -1,101 +1,193 @@
 ---
 // Contenedor principal interactivo del catálogo:
-// hero buscador, filtros por marca, orden, grid responsivo, skeleton loader, lightbox y carrito WhatsApp.
+// hero buscador estilo OS salvia, filtros por marca, orden, grid responsivo, skeleton loader, lightbox y carrito WhatsApp.
 ---
 
 <section class="relative pb-28">
-  <!-- Hero enfocado en búsqueda -->
-  <div class="border-b border-[#E3E6EC] bg-white">
-    <div class="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-11">
-      <h1
-        class="text-3xl font-bold tracking-tight text-[#14171C] sm:text-4xl"
-        style="font-family: var(--font-display);"
-      >
-        ¿Qué pieza buscas hoy?
-      </h1>
-      <p class="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A6270] sm:text-base">
-        Explora nuestro inventario 1/64 en tiempo real. Busca por modelo, marca, año o número de pieza.
-      </p>
+  <!-- Hero Bento enfocado en búsqueda + panel resumen salvia -->
+  <div class="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6 sm:pb-4 sm:pt-6">
+    <div class="grid gap-4 lg:grid-cols-12">
+      <!-- Tarjeta principal de búsqueda -->
+      <div class="os-card flex flex-col justify-between rounded-[28px] p-5 sm:p-7 lg:col-span-8">
+        <div>
+          <h1
+            class="text-2xl font-semibold tracking-tight text-[#181C19] sm:text-3xl"
+            style="font-family: var(--font-display);"
+          >
+            ¿Qué pieza buscas hoy?
+          </h1>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#667067]">
+            Explora nuestro inventario 1/64 en tiempo real. Busca por modelo, marca, año o número de pieza.
+          </p>
 
-      <!-- Barra de búsqueda protagonista -->
-      <div class="group relative mx-auto mt-6 max-w-2xl">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5A6270] transition-colors group-focus-within:text-[#D92B2B]"
-          aria-hidden="true"
+          <!-- Barra de búsqueda pill -->
+          <div class="group relative mt-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#667067] transition-colors group-focus-within:text-[#4B6352]"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Ej. Porsche 911, Civic, Nissan GT-R, Matchbox..."
+              autocomplete="off"
+              class="h-13 w-full rounded-full border border-[#181C19]/8 bg-[#F3F5F0] pl-12 pr-20 text-sm font-medium text-[#181C19] placeholder-[#828B83] transition focus:border-[#4B6352] focus:bg-white focus:outline-none focus:shadow-lg focus:shadow-[#4B6352]/8 sm:h-14 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+            />
+
+            <div class="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
+              <button
+                id="clear-search-btn"
+                type="button"
+                aria-label="Limpiar búsqueda"
+                class="hidden h-8 w-8 items-center justify-center rounded-full bg-[#E3E8DF] text-[#181C19] transition hover:bg-[#181C19] hover:text-white"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-3.5 w-3.5"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+              <kbd
+                id="search-kbd-hint"
+                class="hidden h-7 min-w-7 items-center justify-center rounded-full border border-[#181C19]/10 bg-white px-2 text-xs font-medium text-[#667067] sm:inline-flex"
+                title="Presiona / para buscar"
+              >
+                /
+              </kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sugerencias rápidas -->
+        <div
+          id="quick-search-chips"
+          class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2"
         >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
+          <span class="mr-1 text-xs font-medium text-[#667067]">Búsquedas rápidas:</span>
+          {
+            ['Porsche', 'Nissan', 'Honda', 'Ferrari', 'Matchbox', '2024'].map((term) => (
+              <button
+                type="button"
+                data-quick-search={term}
+                class="quick-search-chip rounded-full border border-[#181C19]/7 bg-[#F3F5F0] px-3.5 py-1.5 text-xs font-medium text-[#181C19] transition hover:border-[#181C19] hover:bg-[#181C19] hover:text-white"
+              >
+                {term}
+              </button>
+            ))
+          }
+        </div>
+      </div>
 
-        <input
-          id="search-input"
-          type="search"
-          placeholder="Ej. Porsche 911, Civic, Nissan GT-R, Matchbox..."
-          autocomplete="off"
-          class="h-13 w-full rounded-2xl border-2 border-[#E3E6EC] bg-[#F7F8FA] pl-12 pr-20 text-sm font-medium text-[#14171C] placeholder-[#7B8391] transition focus:border-[#14171C] focus:bg-white focus:outline-none focus:shadow-lg focus:shadow-black/5 sm:h-14 sm:text-base [&::-webkit-search-cancel-button]:hidden"
-        />
+      <!-- Panel destacado estilo Salvia-Eucalipto -->
+      <aside class="sage-panel flex flex-col justify-between rounded-[28px] p-5 text-white sm:p-7 lg:col-span-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#2E4234] shadow-xs">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#4B6352]"></span>
+              Inventario en vivo
+            </span>
+            <p class="mt-3 text-lg font-medium tracking-tight text-white">
+              Resumen del catálogo
+            </p>
+          </div>
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4.5 w-4.5"
+              aria-hidden="true"
+            >
+              <path d="M5 17h14" />
+              <path d="M6 17 7.5 11.5A2 2 0 0 1 9.42 10h5.16a2 2 0 0 1 1.92 1.5L18 17" />
+              <circle cx="8" cy="17" r="2" />
+              <circle cx="16" cy="17" r="2" />
+            </svg>
+          </span>
+        </div>
 
-        <div class="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
+        <div class="my-5 grid grid-cols-2 gap-4 border-y border-white/15 py-4">
+          <div>
+            <p
+              id="hero-total-count"
+              class="text-3xl font-light tracking-tight text-white tabular-nums sm:text-4xl"
+              style="font-family: var(--font-display);"
+            >
+              --
+            </p>
+            <p class="mt-1 text-xs text-white/80">Piezas disponibles</p>
+          </div>
+          <div>
+            <p
+              id="hero-brands-count"
+              class="text-3xl font-light tracking-tight text-white tabular-nums sm:text-4xl"
+              style="font-family: var(--font-display);"
+            >
+              --
+            </p>
+            <p class="mt-1 text-xs text-white/80">Marcas en stock</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="#envios"
+            class="inline-flex flex-1 items-center justify-center rounded-full bg-[#181C19] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#252B27]"
+          >
+            Ver envíos y pago
+          </a>
           <button
-            id="clear-search-btn"
+            id="hero-open-cart-btn"
             type="button"
-            aria-label="Limpiar búsqueda"
-            class="hidden h-7 w-7 items-center justify-center rounded-lg bg-[#E3E6EC] text-[#14171C] transition hover:bg-[#14171C] hover:text-white"
+            aria-label="Abrir mi selección"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#181C19] text-white transition hover:bg-[#252B27]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.2"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="h-3.5 w-3.5"
+              class="h-4 w-4"
+              aria-hidden="true"
             >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
           </button>
-          <kbd
-            id="search-kbd-hint"
-            class="hidden rounded-lg border border-[#D5DAE2] bg-white px-2 py-0.5 text-xs font-semibold text-[#5A6270] sm:inline-flex"
-            title="Presiona / para buscar"
-          >
-            /
-          </kbd>
         </div>
-      </div>
-
-      <!-- Sugerencias rápidas para invitar a buscar -->
-      <div
-        id="quick-search-chips"
-        class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
-      >
-        <span class="mr-1 text-xs font-medium text-[#5A6270]">Búsquedas rápidas:</span>
-        {
-          ['Porsche', 'Nissan', 'Honda', 'Ferrari', 'Matchbox', '2024'].map((term) => (
-            <button
-              type="button"
-              data-quick-search={term}
-              class="quick-search-chip rounded-full border border-[#E3E6EC] bg-[#F7F8FA] px-3 py-1 text-xs font-medium text-[#14171C] transition hover:border-[#14171C] hover:bg-white"
-            >
-              {term}
-            </button>
-          ))
-        }
-      </div>
+      </aside>
     </div>
   </div>
 
   <!-- Barra Sticky de Filtros por Marca y Orden -->
-  <div class="sticky top-0 z-30 border-b border-[#E3E6EC] bg-[#F7F8FA]/90 backdrop-blur-md">
+  <div class="sticky top-0 z-30 border-y border-[#181C19]/6 bg-[#EBEEE8]/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <!-- Chips/Pills de filtro por marca -->
       <div
@@ -107,7 +199,7 @@
         <button
           type="button"
           data-brand="Todos"
-          class="brand-chip shrink-0 rounded-full border border-[#14171C] bg-[#14171C] px-3.5 py-1.5 text-xs font-semibold text-white transition"
+          class="brand-chip shrink-0 rounded-full border border-[#181C19] bg-[#181C19] px-4 py-1.5 text-xs font-semibold text-white transition"
         >
           Todos
         </button>
@@ -118,7 +210,7 @@
         <label for="sort-select" class="sr-only">Ordenar por</label>
         <select
           id="sort-select"
-          class="w-full rounded-xl border border-[#E3E6EC] bg-white px-3.5 py-2 text-xs font-semibold text-[#14171C] transition hover:border-[#C7CDD8] focus:border-[#14171C] focus:outline-none sm:w-48 sm:text-sm"
+          class="w-full rounded-full border border-[#181C19]/8 bg-white/95 px-4 py-2 text-xs font-semibold text-[#181C19] shadow-xs transition hover:border-[#4B6352] focus:border-[#4B6352] focus:outline-none sm:w-52 sm:text-sm"
         >
           <option value="default">Orden: Por defecto</option>
           <option value="price-asc">Precio: Menor a mayor</option>
@@ -134,13 +226,13 @@
     <!-- Barra de resultados activos -->
     <div
       id="results-meta"
-      class="mb-4 hidden flex-wrap items-center justify-between gap-2 text-xs text-[#5A6270] sm:text-sm"
+      class="mb-4 hidden flex-wrap items-center justify-between gap-2 text-xs text-[#667067] sm:text-sm"
     >
       <p id="results-count-label" class="font-medium"></p>
       <button
         id="clear-filters-btn"
         type="button"
-        class="hidden font-semibold text-[#D92B2B] transition hover:underline"
+        class="hidden rounded-full bg-[#F7E9E2] px-3 py-1 text-xs font-semibold text-[#C25E3C] transition hover:bg-[#C25E3C] hover:text-white"
       >
         Limpiar filtros
       </button>
@@ -149,20 +241,19 @@
     <!-- Skeleton Loader -->
     <div
       id="skeleton-grid"
-      class="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
+      class="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
       aria-label="Cargando catálogo"
     >
       {
         Array.from({ length: 8 }).map(() => (
-          <div class="overflow-hidden rounded-2xl border border-[#E3E6EC] bg-white">
-            <div class="aspect-[4/5] w-full skeleton-shimmer" />
-            <div class="space-y-2.5 p-3.5 sm:p-4">
-              <div class="h-3 w-1/3 rounded skeleton-shimmer" />
-              <div class="h-4 w-5/6 rounded skeleton-shimmer" />
-              <div class="h-3 w-1/2 rounded skeleton-shimmer" />
+          <div class="os-card overflow-hidden rounded-[24px] p-2.5 sm:p-3">
+            <div class="aspect-[4/5] w-full rounded-[18px] skeleton-shimmer" />
+            <div class="space-y-2.5 px-1.5 pb-1 pt-3.5">
+              <div class="h-4 w-5/6 rounded-full skeleton-shimmer" />
+              <div class="h-3 w-1/2 rounded-full skeleton-shimmer" />
               <div class="flex items-center justify-between gap-2 pt-2">
-                <div class="h-5 w-16 rounded skeleton-shimmer" />
-                <div class="h-9 w-24 rounded-xl skeleton-shimmer" />
+                <div class="h-5 w-16 rounded-full skeleton-shimmer" />
+                <div class="h-9 w-24 rounded-full skeleton-shimmer" />
               </div>
             </div>
           </div>
@@ -173,10 +264,10 @@
     <!-- Estado de Error -->
     <div
       id="error-state"
-      class="mx-auto hidden max-w-lg rounded-2xl border border-[#D92B2B]/25 bg-white p-6 text-center sm:p-8"
+      class="os-card mx-auto hidden max-w-lg rounded-[28px] p-6 text-center sm:p-8"
     >
       <div
-        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#D92B2B]/10 text-[#D92B2B]"
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#F7E9E2] text-[#C25E3C]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -195,18 +286,18 @@
         </svg>
       </div>
       <h2
-        class="text-lg font-bold text-[#14171C]"
+        class="text-lg font-semibold text-[#181C19]"
         style="font-family: var(--font-display);"
       >
         No pudimos cargar el inventario
       </h2>
-      <p id="error-message" class="mt-2 text-sm text-[#5A6270]">
+      <p id="error-message" class="mt-2 text-sm text-[#667067]">
         Verifica tu conexión a internet o que la hoja de Google Sheets esté publicada como CSV.
       </p>
       <button
         id="retry-btn"
         type="button"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D92B2B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B82020]"
+        class="mt-5 inline-flex items-center gap-2 rounded-full bg-[#181C19] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4B6352]"
       >
         Reintentar
       </button>
@@ -215,21 +306,21 @@
     <!-- Estado Vacío (sin coincidencias) -->
     <div
       id="empty-state"
-      class="mx-auto hidden max-w-md rounded-2xl border border-[#E3E6EC] bg-white p-8 text-center"
+      class="os-card mx-auto hidden max-w-md rounded-[28px] p-8 text-center"
     >
       <p
-        class="text-base font-bold text-[#14171C]"
+        class="text-base font-semibold text-[#181C19]"
         style="font-family: var(--font-display);"
       >
         Sin coincidencias para esa búsqueda
       </p>
-      <p class="mt-1.5 text-sm text-[#5A6270]">
+      <p class="mt-1.5 text-sm text-[#667067]">
         Prueba con otro modelo, marca o limpia los filtros activos para ver todo el catálogo.
       </p>
       <button
         id="empty-reset-btn"
         type="button"
-        class="mt-5 rounded-xl bg-[#14171C] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D92B2B]"
+        class="mt-5 rounded-full bg-[#181C19] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4B6352]"
       >
         Ver todos los autos
       </button>
@@ -238,12 +329,12 @@
     <!-- Grid de Autos -->
     <div
       id="cars-grid"
-      class="hidden grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5"
+      class="hidden grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
     >
     </div>
   </div>
 
-  <!-- Botón Flotante Inferior ("Mi Selección") -->
+  <!-- Botón Flotante Inferior ("Mi Selección") estilo Dock Pill -->
   <div
     id="floating-cart-bar"
     class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full px-4 pb-4 transition-transform duration-300 sm:pb-6"
@@ -252,21 +343,21 @@
       <button
         id="open-cart-btn"
         type="button"
-        class="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#14171C] px-4 py-3.5 text-white shadow-2xl shadow-black/25 transition hover:bg-[#1E222A] active:scale-[0.99]"
+        class="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full border border-white/12 bg-[#181C19] py-2.5 pl-3 pr-2.5 text-white shadow-2xl shadow-[#181C19]/30 transition hover:bg-[#232925] active:scale-[0.99]"
       >
         <div class="flex items-center gap-3">
           <span
             id="floating-cart-count"
-            class="flex h-8 min-w-8 items-center justify-center rounded-xl bg-emerald-500 px-2 text-sm font-bold text-white"
+            class="flex h-9 min-w-9 items-center justify-center rounded-full bg-[#6E8770] px-2.5 text-sm font-semibold text-white tabular-nums"
           >
             0
           </span>
           <div class="text-left">
-            <p class="text-sm font-bold leading-tight">Mi Selección</p>
-            <p id="floating-cart-subtotal" class="text-xs text-slate-300"></p>
+            <p class="text-sm font-semibold leading-tight">Mi Selección</p>
+            <p id="floating-cart-subtotal" class="text-xs text-[#BCC5BC] tabular-nums"></p>
           </div>
         </div>
-        <span class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#181C19] sm:text-sm">
           <span>Ver pedido</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -292,17 +383,17 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#14171C]/65 p-3 backdrop-blur-sm sm:p-6"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#181C19]/50 p-3 backdrop-blur-md sm:p-6"
   >
     <div
       id="lightbox-card"
-      class="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#E3E6EC] bg-white shadow-2xl sm:flex-row"
+      class="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-white/40 bg-white shadow-2xl sm:flex-row"
     >
       <button
         id="lightbox-close-btn"
         type="button"
         aria-label="Cerrar vista ampliada"
-        class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#E3E6EC] bg-white/90 text-[#14171C] backdrop-blur transition hover:bg-[#14171C] hover:text-white"
+        class="absolute right-3.5 top-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#181C19]/8 bg-white/90 text-[#181C19] backdrop-blur transition hover:bg-[#181C19] hover:text-white"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -320,7 +411,7 @@
       </button>
 
       <!-- Imagen HD -->
-      <div class="relative flex aspect-square w-full shrink-0 items-center justify-center bg-[#EFF1F5] sm:aspect-auto sm:w-3/5">
+      <div class="relative flex aspect-square w-full shrink-0 items-center justify-center bg-[#F1F4EE] sm:aspect-auto sm:w-3/5">
         <img
           id="lightbox-image"
           src=""
@@ -337,34 +428,34 @@
           <div class="flex flex-wrap items-center gap-2 pr-8">
             <span
               id="lightbox-ref"
-              class="rounded-md border border-[#E3E6EC] bg-[#F7F8FA] px-2.5 py-1 text-xs font-bold text-[#14171C]"
+              class="rounded-full border border-[#181C19]/8 bg-[#F3F5F0] px-3 py-1 text-xs font-semibold text-[#181C19]"
             ></span>
             <span
               id="lightbox-brand"
-              class="rounded-md bg-[#D92B2B]/10 px-2.5 py-1 text-xs font-semibold text-[#D92B2B]"
+              class="rounded-full bg-[#E6EFE7] px-3 py-1 text-xs font-semibold text-[#3B5542]"
             ></span>
           </div>
 
           <h3
             id="lightbox-title"
-            class="mt-3 text-xl font-bold leading-snug text-[#14171C]"
+            class="mt-3.5 text-xl font-semibold leading-snug text-[#181C19]"
             style="font-family: var(--font-display);"
           ></h3>
 
-          <dl class="mt-4 space-y-2.5 border-t border-[#E3E6EC] pt-4 text-sm">
+          <dl class="mt-4 space-y-2.5 border-t border-[#181C19]/8 pt-4 text-sm">
             <div class="flex justify-between gap-3">
-              <dt class="text-[#5A6270]">Fabricante</dt>
-              <dd id="lightbox-manufacturer" class="text-right font-semibold text-[#14171C]"></dd>
+              <dt class="text-[#667067]">Fabricante</dt>
+              <dd id="lightbox-manufacturer" class="text-right font-medium text-[#181C19]"></dd>
             </div>
             <div class="flex justify-between gap-3">
-              <dt class="text-[#5A6270]">Año / Edición</dt>
-              <dd id="lightbox-year" class="text-right font-semibold text-[#14171C]"></dd>
+              <dt class="text-[#667067]">Año / Edición</dt>
+              <dd id="lightbox-year" class="text-right font-medium text-[#181C19]"></dd>
             </div>
-            <div id="lightbox-price-row" class="flex justify-between gap-3">
-              <dt class="text-[#5A6270]">Precio</dt>
+            <div id="lightbox-price-row" class="flex items-baseline justify-between gap-3 pt-1">
+              <dt class="text-[#667067]">Precio</dt>
               <dd
                 id="lightbox-price"
-                class="text-right text-lg font-bold text-[#14171C]"
+                class="text-right text-2xl font-light tracking-tight text-[#181C19] tabular-nums"
                 style="font-family: var(--font-display);"
               ></dd>
             </div>
@@ -375,7 +466,7 @@
           <button
             id="lightbox-toggle-btn"
             type="button"
-            class="w-full rounded-xl px-4 py-3 text-sm font-bold transition"
+            class="w-full rounded-full px-4 py-3 text-sm font-semibold transition"
           ></button>
 
           <a
@@ -383,7 +474,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4B6352]/25 bg-[#EDF3EE] px-4 py-2.5 text-sm font-semibold text-[#36503D] transition hover:bg-[#4B6352] hover:text-white"
           >
             Consultar esta pieza por WhatsApp
           </a>
@@ -398,30 +489,30 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="cart-modal-title"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-[#14171C]/60 backdrop-blur-sm sm:items-center sm:p-4"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-[#181C19]/50 backdrop-blur-md sm:items-center sm:p-4"
   >
     <div
       id="cart-sheet"
-      class="flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E3E6EC] bg-white shadow-2xl sm:rounded-3xl"
+      class="flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] border border-white/40 bg-white shadow-2xl sm:rounded-[28px]"
     >
       <!-- Header Drawer -->
-      <div class="flex items-center justify-between border-b border-[#E3E6EC] px-5 py-4">
+      <div class="flex items-center justify-between border-b border-[#181C19]/7 px-5 py-4 sm:px-6">
         <div>
           <h3
             id="cart-modal-title"
-            class="text-lg font-bold text-[#14171C]"
+            class="text-lg font-semibold text-[#181C19]"
             style="font-family: var(--font-display);"
           >
             Mi Selección
           </h3>
-          <p id="cart-modal-subtitle" class="text-xs text-[#5A6270]"></p>
+          <p id="cart-modal-subtitle" class="text-xs text-[#667067]"></p>
         </div>
 
         <div class="flex items-center gap-2">
           <button
             id="cart-clear-btn"
             type="button"
-            class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#5A6270] transition hover:bg-[#F7F8FA] hover:text-[#D92B2B]"
+            class="rounded-full px-3 py-1.5 text-xs font-semibold text-[#667067] transition hover:bg-[#F7E9E2] hover:text-[#C25E3C]"
           >
             Vaciar
           </button>
@@ -429,7 +520,7 @@
             id="cart-close-btn"
             type="button"
             aria-label="Cerrar resumen"
-            class="flex h-8 w-8 items-center justify-center rounded-full border border-[#E3E6EC] bg-[#F7F8FA] text-[#14171C] transition hover:bg-[#14171C] hover:text-white"
+            class="flex h-8 w-8 items-center justify-center rounded-full border border-[#181C19]/8 bg-[#F3F5F0] text-[#181C19] transition hover:bg-[#181C19] hover:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -449,16 +540,16 @@
       </div>
 
       <!-- Lista de piezas -->
-      <ul id="cart-items-list" class="flex-1 divide-y divide-[#E3E6EC] overflow-y-auto px-5 py-2">
+      <ul id="cart-items-list" class="flex-1 divide-y divide-[#181C19]/6 overflow-y-auto px-5 py-2 sm:px-6">
       </ul>
 
-      <!-- Footer Drawer + Botón WhatsApp -->
-      <div class="border-t border-[#E3E6EC] bg-[#F7F8FA] p-5">
-        <div id="cart-total-row" class="mb-4 flex items-center justify-between">
-          <span class="text-sm font-medium text-[#5A6270]">Total estimado</span>
+      <!-- Footer Drawer en Salvia + Botón WhatsApp -->
+      <div class="sage-panel p-5 text-white sm:p-6">
+        <div id="cart-total-row" class="mb-4 flex items-baseline justify-between">
+          <span class="text-sm font-medium text-white/85">Total estimado</span>
           <span
             id="cart-total-amount"
-            class="text-xl font-bold text-[#14171C]"
+            class="text-2xl font-light tracking-tight text-white tabular-nums"
             style="font-family: var(--font-display);"
           ></span>
         </div>
@@ -468,7 +559,7 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-5 py-3.5 text-base font-bold text-white transition hover:bg-emerald-700 active:scale-[0.99]"
+          class="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#181C19] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#242B26] active:scale-[0.99] sm:text-base"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -481,7 +572,7 @@
           </svg>
           <span>Pedir por WhatsApp</span>
         </a>
-        <p class="mt-2.5 text-center text-[11px] text-[#5A6270]">
+        <p class="mt-2.5 text-center text-[11px] text-white/80">
           Se abrirá WhatsApp con tu lista prellenada para confirmar disponibilidad.
         </p>
       </div>
@@ -506,6 +597,9 @@
 
   // Referencias al DOM
   const availableCountText = document.getElementById('available-count-text');
+  const heroTotalCount = document.getElementById('hero-total-count');
+  const heroBrandsCount = document.getElementById('hero-brands-count');
+  const heroOpenCartBtn = document.getElementById('hero-open-cart-btn');
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
   const clearSearchBtn = document.getElementById('clear-search-btn');
   const searchKbdHint = document.getElementById('search-kbd-hint');
@@ -637,6 +731,10 @@
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
       .map(([brand]) => brand);
 
+    if (heroBrandsCount) {
+      heroBrandsCount.textContent = String(sortedBrands.length);
+    }
+
     const chips = ['Todos', ...sortedBrands];
 
     brandChipsEl.innerHTML = chips
@@ -644,8 +742,8 @@
         const isActive = brand === activeBrand;
         const count = brand === 'Todos' ? allCars.length : counts.get(brand) ?? 0;
         const activeClasses = isActive
-          ? 'border-[#14171C] bg-[#14171C] text-white'
-          : 'border-[#E3E6EC] bg-white text-[#14171C] hover:border-[#14171C]';
+          ? 'border-[#181C19] bg-[#181C19] text-white shadow-xs'
+          : 'border-[#181C19]/8 bg-white/95 text-[#181C19] hover:border-[#4B6352]';
 
         return `
           <button
@@ -654,8 +752,8 @@
             class="brand-chip shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${activeClasses}"
           >
             <span>${escapeHtml(brand)}</span>
-            <span class="rounded-full px-1.5 py-0.2 text-[10px] ${
-              isActive ? 'bg-white/20 text-white' : 'bg-[#F7F8FA] text-[#5A6270]'
+            <span class="rounded-full px-1.5 py-0.2 text-[10px] tabular-nums ${
+              isActive ? 'bg-white/20 text-white' : 'bg-[#EFF2EC] text-[#667067]'
             }">${count}</span>
           </button>
         `;
@@ -731,30 +829,30 @@
       .map((car) => {
         const isSelected = selectedIds.has(car.id);
         const priceHtml = CONFIG.SHOW_PRICES
-          ? `<p class="text-base font-bold tracking-tight text-[#14171C] sm:text-lg" style="font-family: var(--font-display);">${escapeHtml(
+          ? `<p class="text-lg font-medium tracking-tight text-[#181C19] tabular-nums sm:text-xl" style="font-family: var(--font-display);">${escapeHtml(
               formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
             )}</p>`
           : '';
 
         const btnClasses = isSelected
-          ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
-          : 'border-[#E3E6EC] bg-[#F7F8FA] text-[#14171C] hover:border-[#14171C] hover:bg-[#14171C] hover:text-white';
+          ? 'border-[#4B6352] bg-[#4B6352] text-white hover:bg-[#3B5142]'
+          : 'border-[#181C19]/8 bg-[#F3F5F0] text-[#181C19] hover:border-[#181C19] hover:bg-[#181C19] hover:text-white';
 
         const btnLabel = isSelected ? '✓ En tu selección' : '+ Agregar';
 
         return `
           <article
-            class="group flex flex-col overflow-hidden rounded-2xl border ${
+            class="os-card group flex flex-col overflow-hidden rounded-[24px] p-2.5 transition-all duration-150 sm:p-3 ${
               isSelected
-                ? 'border-emerald-600/60 ring-1 ring-emerald-600/20'
-                : 'border-[#E3E6EC] hover:border-[#C7CDD8]'
-            } bg-white transition-colors duration-150"
+                ? 'ring-2 ring-[#4B6352]/40'
+                : 'hover:border-[#4B6352]/25'
+            }"
           >
             <button
               type="button"
               data-open-lightbox="${car.id}"
               aria-label="Ver detalles de ${escapeHtml(car.model)}"
-              class="relative aspect-[4/5] w-full overflow-hidden bg-[#EFF1F5] text-left focus:outline-none"
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#F1F4EE] text-left focus:outline-none"
             >
               <img
                 src="${escapeHtml(car.imageUrl)}"
@@ -766,24 +864,24 @@
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
               />
               <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-1.5 p-2.5">
-                <span class="rounded-md border border-black/5 bg-white/95 px-2 py-0.5 text-[11px] font-bold text-[#14171C]">
+                <span class="rounded-full border border-black/5 bg-white/92 px-2.5 py-0.5 text-[11px] font-semibold text-[#181C19] backdrop-blur-sm">
                   ${escapeHtml(car.ref)}
                 </span>
-                <span class="max-w-[65%] truncate rounded-md bg-[#14171C]/85 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                <span class="max-w-[65%] truncate rounded-full bg-[#181C19]/75 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                   ${escapeHtml(car.vehicleBrand)}
                 </span>
               </div>
             </button>
 
-            <div class="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+            <div class="flex flex-1 flex-col justify-between px-1.5 pb-1 pt-3.5">
               <div>
                 <h3
-                  class="line-clamp-2 text-sm font-bold leading-snug text-[#14171C] sm:text-[15px]"
+                  class="line-clamp-2 text-sm font-semibold leading-snug text-[#181C19] sm:text-[15px]"
                   style="font-family: var(--font-display);"
                 >
                   ${escapeHtml(car.model)}
                 </h3>
-                <p class="mt-1 truncate text-xs text-[#5A6270]">
+                <p class="mt-1 truncate text-xs text-[#667067]">
                   ${escapeHtml(car.year)}
                 </p>
               </div>
@@ -793,7 +891,7 @@
                 <button
                   type="button"
                   data-toggle-select="${car.id}"
-                  class="w-full rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-[0.98] sm:text-[13px] ${btnClasses}"
+                  class="w-full rounded-full border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] sm:text-[13px] ${btnClasses}"
                 >
                   ${btnLabel}
                 </button>
@@ -856,7 +954,7 @@
       cartItemsList.innerHTML = selectedCars
         .map((car) => {
           const priceStr = CONFIG.SHOW_PRICES
-            ? `<p class="text-xs font-bold text-[#14171C]">${escapeHtml(
+            ? `<p class="text-xs font-semibold text-[#181C19] tabular-nums">${escapeHtml(
                 formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
               )}</p>`
             : '';
@@ -868,21 +966,21 @@
                 alt="${escapeHtml(car.model)}"
                 referrerpolicy="no-referrer"
                 data-cart-img="true"
-                class="h-14 w-14 shrink-0 rounded-xl border border-[#E3E6EC] bg-[#EFF1F5] object-cover"
+                class="h-14 w-14 shrink-0 rounded-2xl border border-[#181C19]/6 bg-[#F1F4EE] object-cover"
               />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-[#D92B2B]">${escapeHtml(car.ref)}</span>
-                  <span class="truncate text-[11px] text-[#5A6270]">${escapeHtml(car.vehicleBrand)}</span>
+                  <span class="text-[11px] font-semibold text-[#4B6352]">${escapeHtml(car.ref)}</span>
+                  <span class="truncate text-[11px] text-[#667067]">${escapeHtml(car.vehicleBrand)}</span>
                 </div>
-                <p class="truncate text-sm font-semibold text-[#14171C]">${escapeHtml(car.model)}</p>
+                <p class="truncate text-sm font-semibold text-[#181C19]">${escapeHtml(car.model)}</p>
                 ${priceStr}
               </div>
               <button
                 type="button"
                 data-remove-cart="${car.id}"
                 aria-label="Quitar ${escapeHtml(car.model)}"
-                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5A6270] transition hover:bg-[#D92B2B]/10 hover:text-[#D92B2B]"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#667067] transition hover:bg-[#F7E9E2] hover:text-[#C25E3C]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
               </button>
@@ -910,8 +1008,8 @@
       ? '✓ En tu selección (Quitar)'
       : '+ Agregar a mi selección';
     lightboxToggleBtn.className = isSelected
-      ? 'w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700'
-      : 'w-full rounded-xl bg-[#14171C] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#D92B2B]';
+      ? 'w-full rounded-full bg-[#4B6352] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#3B5142]'
+      : 'w-full rounded-full bg-[#181C19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4B6352]';
   }
 
   function openLightbox(carId: number): void {
@@ -1020,6 +1118,9 @@
           allCars.length === 1 ? 'pieza disponible' : 'piezas disponibles'
         }`;
       }
+      if (heroTotalCount) {
+        heroTotalCount.textContent = String(allCars.length);
+      }
 
       buildBrandChips();
       renderGrid();
@@ -1030,6 +1131,8 @@
       if (availableCountText) {
         availableCountText.textContent = 'Sin conexión al inventario';
       }
+      if (heroTotalCount) heroTotalCount.textContent = '0';
+      if (heroBrandsCount) heroBrandsCount.textContent = '0';
       if (errorMessage) {
         errorMessage.textContent =
           err instanceof Error
@@ -1118,6 +1221,13 @@
 
   // Cart events
   openCartBtn?.addEventListener('click', openCartModal);
+  heroOpenCartBtn?.addEventListener('click', () => {
+    if (selectedIds.size > 0) {
+      openCartModal();
+    } else {
+      carsGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
   cartCloseBtn?.addEventListener('click', closeCartModal);
   cartModal?.addEventListener('click', (e) => {
     if (e.target === cartModal) closeCartModal();

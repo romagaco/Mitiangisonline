@@ -2,12 +2,12 @@
 import { CONFIG } from '../config';
 ---
 
-<header class="border-b border-[#E3E6EC] bg-white">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 sm:py-4">
+<header class="w-full pt-4 sm:pt-5">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
     <!-- Identidad de marca -->
-    <a href="./" class="group flex items-center gap-3 focus-visible:rounded-xl">
+    <a href="./" class="group flex items-center gap-3 focus-visible:rounded-2xl">
       <div
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14171C] text-white transition group-hover:bg-[#D92B2B]"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#181C19] text-white shadow-sm transition group-hover:bg-[#4B6352]"
         aria-hidden="true"
       >
         <svg
@@ -20,42 +20,42 @@ import { CONFIG } from '../config';
             d="M5 19.5l2.5-5.2c.9-1.9 2.7-3.3 4.8-3.3h7.8c2 0 3.8 1.2 4.7 3l2.4 5.5c.8.4 1.3 1.2 1.3 2.1V23a1.5 1.5 0 0 1-1.5 1.5h-2.1a3.6 3.6 0 0 1-7.2 0h-3.4a3.6 3.6 0 0 1-7.2 0H5A1.5 1.5 0 0 1 3.5 23v-1.4c0-.9.5-1.7 1.5-2.1Z"
             fill="currentColor"
           />
-          <circle cx="10.7" cy="24.3" r="2.2" fill="#D92B2B" />
-          <circle cx="21.3" cy="24.3" r="2.2" fill="#D92B2B" />
+          <circle cx="10.7" cy="24.3" r="2.2" fill="#9BB199" />
+          <circle cx="21.3" cy="24.3" r="2.2" fill="#9BB199" />
         </svg>
       </div>
 
       <div>
         <span
-          class="block text-lg font-bold tracking-tight text-[#14171C] sm:text-xl"
+          class="block text-base font-semibold tracking-tight text-[#181C19] sm:text-lg"
           style="font-family: var(--font-display);"
         >
           {CONFIG.STORE_NAME}
         </span>
-        <span class="block text-xs text-[#5A6270]">
+        <span class="block text-xs text-[#667067]">
           Hot Wheels y Matchbox 1/64
         </span>
       </div>
     </a>
 
     <!-- Estado en vivo y acceso a envíos -->
-    <div class="flex items-center gap-2.5 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-2.5">
       <div
         id="inventory-badge"
-        class="inline-flex items-center gap-2 rounded-full border border-[#E3E6EC] bg-[#F7F8FA] px-3 py-1.5 text-xs font-medium text-[#14171C]"
+        class="inline-flex items-center gap-2 rounded-full border border-[#181C19]/6 bg-white/90 px-3.5 py-2 text-xs font-medium text-[#181C19] shadow-xs backdrop-blur-sm"
       >
         <span class="relative flex h-2 w-2 shrink-0">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-600"></span>
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5E7D65] opacity-70"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-[#4B6352]"></span>
         </span>
-        <span id="available-count-text">Cargando inventario...</span>
+        <span id="available-count-text" class="tabular-nums">Cargando inventario...</span>
       </div>
 
       <a
         href="#envios"
-        class="hidden rounded-full border border-[#E3E6EC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#14171C] transition hover:border-[#14171C] sm:inline-flex"
+        class="hidden items-center gap-1.5 rounded-full border border-[#181C19]/6 bg-white/90 px-4 py-2 text-xs font-medium text-[#181C19] shadow-xs backdrop-blur-sm transition hover:bg-[#181C19] hover:text-white sm:inline-flex"
       >
-        Envíos y pago
+        <span>Envíos y pago</span>
       </a>
     </div>
   </div>

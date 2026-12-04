@@ -2,13 +2,13 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #F7F8FA;
-    color: #14171C;
+    background-color: #EBEEE8;
+    color: #181C19;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -16,12 +16,30 @@
   body {
     font-family: var(--font-sans);
     min-height: 100dvh;
+    background-color: #EBEEE8;
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(164, 184, 161, 0.24) 0%, transparent 46%),
+      radial-gradient(circle at 86% 12%, rgba(125, 149, 126, 0.16) 0%, transparent 42%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
-    outline: 2px solid #D92B2B;
+    outline: 2px solid #4B6352;
     outline-offset: 2px;
   }
+}
+
+/* Superficie de tarjeta blanca suave estilo OS */
+.os-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(24, 28, 25, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(34, 48, 38, 0.08), 0 1px 2px rgba(34, 48, 38, 0.03);
+}
+
+/* Panel destacado en degradado salvia-eucalipto */
+.sage-panel {
+  background: linear-gradient(165deg, #5F7362 0%, #788C79 48%, #96A993 100%);
+  box-shadow: 0 18px 40px -18px rgba(58, 76, 61, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Scrollbar discreto para chips horizontales en móvil */
@@ -33,7 +51,7 @@
   scrollbar-width: none;
 }
 
-/* Animación skeleton shimmer en tema claro */
+/* Animación skeleton shimmer en tema salvia claro */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -46,9 +64,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #EBEEF2 25%,
-    #F5F7FA 50%,
-    #EBEEF2 75%
+    #E7ECE4 25%,
+    #F3F6F1 50%,
+    #E7ECE4 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite linear;

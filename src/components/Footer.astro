@@ -3,115 +3,123 @@ import { CONFIG } from '../config';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer id="envios" class="mt-auto border-t border-[#E3E6EC] bg-white">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-    <div class="mb-6">
-      <h2
-        class="text-lg font-bold tracking-tight text-[#14171C] sm:text-xl"
-        style="font-family: var(--font-display);"
-      >
-        ¿Cómo comprar y envíos?
-      </h2>
-      <p class="mt-1 text-sm text-[#5A6270]">
-        Selecciona tus piezas en el catálogo y confirma disponibilidad directamente por WhatsApp.
-      </p>
-    </div>
-
-    <div class="grid gap-4 sm:grid-cols-3">
-      <!-- Ciudad de Guatemala -->
-      <div class="rounded-2xl border border-[#E3E6EC] bg-[#F7F8FA] p-5">
-        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3E6EC] bg-white text-[#D92B2B]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-5 w-5"
-            aria-hidden="true"
+<footer id="envios" class="mt-auto pb-10 pt-6 sm:pb-12 sm:pt-8">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="os-card rounded-[28px] p-6 sm:p-8">
+      <div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2
+            class="text-lg font-semibold tracking-tight text-[#181C19] sm:text-xl"
+            style="font-family: var(--font-display);"
           >
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
+            ¿Cómo comprar y envíos?
+          </h2>
+          <p class="mt-1 text-sm text-[#667067]">
+            Selecciona tus piezas en el catálogo y confirma disponibilidad directamente por WhatsApp.
+          </p>
         </div>
-        <h3
-          class="text-sm font-bold text-[#14171C] sm:text-base"
-          style="font-family: var(--font-display);"
-        >
-          Ciudad de Guatemala
-        </h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#5A6270] sm:text-sm">
-          Entrega personal en puntos céntricos o envío con mensajería pago contra entrega.
-        </p>
+        <span class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E8F0E8] px-3 py-1 text-xs font-medium text-[#3E5845] sm:mt-0">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#4B6352]"></span>
+          Pago contra entrega disponible
+        </span>
       </div>
 
-      <!-- Departamentos -->
-      <div class="rounded-2xl border border-[#E3E6EC] bg-[#F7F8FA] p-5">
-        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3E6EC] bg-white text-[#14171C]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-5 w-5"
-            aria-hidden="true"
+      <div class="grid gap-4 sm:grid-cols-3">
+        <!-- Ciudad de Guatemala -->
+        <div class="rounded-[22px] border border-[#181C19]/5 bg-[#F4F6F2] p-5">
+          <div class="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F7E9E2] text-[#C96B4B]">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <h3
+            class="text-sm font-semibold text-[#181C19] sm:text-base"
+            style="font-family: var(--font-display);"
           >
-            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
-            <path d="M15 18H9" />
-            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
-            <circle cx="17" cy="18" r="2" />
-            <circle cx="7" cy="18" r="2" />
-          </svg>
+            Ciudad de Guatemala
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#667067] sm:text-sm">
+            Entrega personal en puntos céntricos o envío con mensajería pago contra entrega.
+          </p>
         </div>
-        <h3
-          class="text-sm font-bold text-[#14171C] sm:text-base"
-          style="font-family: var(--font-display);"
-        >
-          Departamentos
-        </h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#5A6270] sm:text-sm">
-          Envío seguro por Cargo Expreso o Forza Delivery con pago contra entrega disponible.
-        </p>
+
+        <!-- Departamentos -->
+        <div class="rounded-[22px] border border-[#181C19]/5 bg-[#F4F6F2] p-5">
+          <div class="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#181C19] shadow-xs">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+              <path d="M15 18H9" />
+              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+              <circle cx="17" cy="18" r="2" />
+              <circle cx="7" cy="18" r="2" />
+            </svg>
+          </div>
+          <h3
+            class="text-sm font-semibold text-[#181C19] sm:text-base"
+            style="font-family: var(--font-display);"
+          >
+            Departamentos
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#667067] sm:text-sm">
+            Envío seguro por Cargo Expreso o Forza Delivery con pago contra entrega disponible.
+          </p>
+        </div>
+
+        <!-- Condición de las piezas -->
+        <div class="rounded-[22px] border border-[#181C19]/5 bg-[#F4F6F2] p-5">
+          <div class="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E5EEE6] text-[#3E5845]">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h3
+            class="text-sm font-semibold text-[#181C19] sm:text-base"
+            style="font-family: var(--font-display);"
+          >
+            Estado y empaque
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#667067] sm:text-sm">
+            Todas las piezas son sueltas (<em class="text-[#181C19]">loose</em>) en excelente estado de colección y se envían bien protegidas.
+          </p>
+        </div>
       </div>
 
-      <!-- Condición de las piezas -->
-      <div class="rounded-2xl border border-[#E3E6EC] bg-[#F7F8FA] p-5">
-        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3E6EC] bg-white text-emerald-600">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-5 w-5"
-            aria-hidden="true"
-          >
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-        </div>
-        <h3
-          class="text-sm font-bold text-[#14171C] sm:text-base"
-          style="font-family: var(--font-display);"
-        >
-          Estado y empaque
-        </h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#5A6270] sm:text-sm">
-          Todas las piezas son sueltas (<em class="text-[#14171C]">loose</em>) en excelente estado de colección y se envían bien protegidas.
-        </p>
+      <div class="mt-7 flex flex-col items-center justify-between gap-2 border-t border-[#181C19]/7 pt-5 text-xs text-[#667067] sm:flex-row">
+        <p>© {currentYear} {CONFIG.STORE_NAME}. Todos los derechos reservados.</p>
+        <p>Catálogo actualizado en vivo</p>
       </div>
-    </div>
-
-    <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#E3E6EC] pt-6 text-xs text-[#5A6270] sm:flex-row">
-      <p>© {currentYear} {CONFIG.STORE_NAME}. Todos los derechos reservados.</p>
-      <p>Catálogo actualizado en vivo</p>
     </div>
   </div>
 </footer>
