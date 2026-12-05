@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { CATALOG_TABS } from '../config';
 import {
   extractDriveFileId,
   getDriveImageUrl,
@@ -106,5 +107,20 @@ describe('sheets utils', () => {
     expect(() =>
       parseCatalogCsv('<!DOCTYPE html><html><body>Sign in</body></html>')
     ).toThrow();
+  });
+
+  it('returns an empty list for empty or header-only sheets (Hoja 2 / Hoja 3)', () => {
+    expect(parseCatalogCsv('')).toEqual([]);
+    expect(parseCatalogCsv('marca,modelo,año de producción,precio,foto de drive,Estado')).toEqual([]);
+  });
+
+  it('configures tabs for Autos 1/64, Piezas especiales (Hoja 2), and Accesorios (Hoja 3)', () => {
+    expect(CATALOG_TABS.map((t) => ({ id: t.id, label: t.label, sheetName: t.sheetName }))).toEqual([
+      { id: 'autos', label: 'Autos 1/64', sheetName: 'Autos 1/64' },
+      { id: 'especiales', label: 'Piezas especiales', sheetName: 'Hoja 2' },
+      { id: 'accesorios', label: 'Accesorios', sheetName: 'Hoja 3' },
+    ]);
+    expect(CATALOG_TABS[1].csvUrl).toContain('sheet=Hoja%202');
+    expect(CATALOG_TABS[2].csvUrl).toContain('sheet=Hoja%203');
   });
 });

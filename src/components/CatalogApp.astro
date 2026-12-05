@@ -1,23 +1,68 @@
 ---
+import { CATALOG_TABS } from '../config';
 // Contenedor principal interactivo del catálogo:
-// hero buscador estilo OS salvia, filtros por marca, orden, grid responsivo, skeleton loader, lightbox y carrito WhatsApp.
+// pestañas de categorías (Autos 1/64, Piezas especiales, Accesorios),
+// hero buscador estilo OS salvia, filtros por marca, orden, grid responsivo,
+// skeleton loader, lightbox y carrito WhatsApp.
+const defaultTab = CATALOG_TABS[0];
 ---
 
 <section class="relative pb-28">
+  <!-- Navegación de Pestañas de Categoría (Autos 1/64 · Piezas especiales · Accesorios) -->
+  <div class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-6">
+    <div class="flex items-center justify-between gap-3">
+      <div
+        id="catalog-tabs"
+        role="tablist"
+        aria-label="Secciones del catálogo"
+        class="os-card no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1.5"
+      >
+        {
+          CATALOG_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-catalog-tab={tab.id}
+              class:list={[
+                'catalog-tab-btn inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:px-5 sm:text-sm',
+                idx === 0
+                  ? 'bg-[#181C19] text-white shadow-xs'
+                  : 'text-[#667067] hover:bg-[#F3F5F0] hover:text-[#181C19]',
+              ]}
+            >
+              <span>{tab.label}</span>
+              <span
+                data-tab-count={tab.id}
+                class:list={[
+                  'rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums',
+                  idx === 0 ? 'bg-white/18 text-white' : 'bg-[#EFF2EC] text-[#667067]',
+                ]}
+              >
+                --
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
   <!-- Hero Bento enfocado en búsqueda + panel resumen salvia -->
-  <div class="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6 sm:pb-4 sm:pt-6">
+  <div class="mx-auto max-w-7xl px-4 pb-3 pt-4 sm:px-6 sm:pb-4">
     <div class="grid gap-4 lg:grid-cols-12">
       <!-- Tarjeta principal de búsqueda -->
       <div class="os-card flex flex-col justify-between rounded-[28px] p-5 sm:p-7 lg:col-span-8">
         <div>
           <h1
+            id="hero-title"
             class="text-2xl font-semibold tracking-tight text-[#181C19] sm:text-3xl"
             style="font-family: var(--font-display);"
           >
-            ¿Qué pieza buscas hoy?
+            {defaultTab.heroTitle}
           </h1>
-          <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#667067]">
-            Explora nuestro inventario 1/64 en tiempo real. Busca por modelo, marca, año o número de pieza.
+          <p id="hero-subtitle" class="mt-2 max-w-xl text-sm leading-relaxed text-[#667067]">
+            {defaultTab.heroSubtitle}
           </p>
 
           <!-- Barra de búsqueda pill -->
@@ -40,7 +85,7 @@
             <input
               id="search-input"
               type="search"
-              placeholder="Ej. Porsche 911, Civic, Nissan GT-R, Matchbox..."
+              placeholder={defaultTab.searchPlaceholder}
               autocomplete="off"
               class="h-13 w-full rounded-full border border-[#181C19]/8 bg-[#F3F5F0] pl-12 pr-20 text-sm font-medium text-[#181C19] placeholder-[#828B83] transition focus:border-[#4B6352] focus:bg-white focus:outline-none focus:shadow-lg focus:shadow-[#4B6352]/8 sm:h-14 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
             />
@@ -84,7 +129,7 @@
         >
           <span class="mr-1 text-xs font-medium text-[#667067]">Búsquedas rápidas:</span>
           {
-            ['Porsche', 'Nissan', 'Honda', 'Ferrari', 'Matchbox', '2024'].map((term) => (
+            defaultTab.quickSearches.map((term) => (
               <button
                 type="button"
                 data-quick-search={term}
@@ -105,8 +150,8 @@
               <span class="h-1.5 w-1.5 rounded-full bg-[#4B6352]"></span>
               Inventario en vivo
             </span>
-            <p class="mt-3 text-lg font-medium tracking-tight text-white">
-              Resumen del catálogo
+            <p id="hero-panel-label" class="mt-3 text-lg font-medium tracking-tight text-white">
+              {defaultTab.label}
             </p>
           </div>
           <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
@@ -138,7 +183,7 @@
             >
               --
             </p>
-            <p class="mt-1 text-xs text-white/80">Piezas disponibles</p>
+            <p class="mt-1 text-xs text-white/80">Disponibles</p>
           </div>
           <div>
             <p
@@ -148,7 +193,7 @@
             >
               --
             </p>
-            <p class="mt-1 text-xs text-white/80">Marcas en stock</p>
+            <p class="mt-1 text-xs text-white/80">Marcas / tipos</p>
           </div>
         </div>
 
@@ -187,7 +232,7 @@
   </div>
 
   <!-- Barra Sticky de Filtros por Marca y Orden -->
-  <div class="sticky top-0 z-30 border-y border-[#181C19]/6 bg-[#EBEEE8]/85 backdrop-blur-xl">
+  <div id="filter-bar" class="sticky top-0 z-30 border-y border-[#181C19]/6 bg-[#EBEEE8]/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <!-- Chips/Pills de filtro por marca -->
       <div
@@ -289,7 +334,7 @@
         class="text-lg font-semibold text-[#181C19]"
         style="font-family: var(--font-display);"
       >
-        No pudimos cargar el inventario
+        No pudimos cargar esta sección
       </h2>
       <p id="error-message" class="mt-2 text-sm text-[#667067]">
         Verifica tu conexión a internet o que la hoja de Google Sheets esté publicada como CSV.
@@ -303,7 +348,52 @@
       </button>
     </div>
 
-    <!-- Estado Vacío (sin coincidencias) -->
+    <!-- Estado Vacío de Hoja (ej. Hoja 2 o Hoja 3 sin artículos aún) -->
+    <div
+      id="empty-sheet-state"
+      class="os-card mx-auto hidden max-w-lg rounded-[28px] p-8 text-center sm:p-10"
+    >
+      <div
+        class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F0E8] text-[#4B6352]"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z" />
+        </svg>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F3F5F0] px-3 py-1 text-xs font-medium text-[#4B6352]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#4B6352]"></span>
+        Sincronizado en vivo
+      </span>
+      <h2
+        id="empty-sheet-title"
+        class="mt-3 text-lg font-semibold text-[#181C19] sm:text-xl"
+        style="font-family: var(--font-display);"
+      >
+        Próximamente
+      </h2>
+      <p id="empty-sheet-description" class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#667067]">
+        Esta sección aún no tiene artículos publicados.
+      </p>
+      <button
+        id="empty-sheet-back-btn"
+        type="button"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#181C19] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4B6352]"
+      >
+        Explorar Autos 1/64
+      </button>
+    </div>
+
+    <!-- Estado Vacío (sin coincidencias de búsqueda) -->
     <div
       id="empty-state"
       class="os-card mx-auto hidden max-w-md rounded-[28px] p-8 text-center"
@@ -322,11 +412,11 @@
         type="button"
         class="mt-5 rounded-full bg-[#181C19] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4B6352]"
       >
-        Ver todos los autos
+        Ver todos los artículos
       </button>
     </div>
 
-    <!-- Grid de Autos -->
+    <!-- Grid de Autos / Artículos -->
     <div
       id="cars-grid"
       class="hidden grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
@@ -581,25 +671,54 @@
 </section>
 
 <script>
-  import { CONFIG } from '../config';
+  import {
+    CATALOG_TABS,
+    CONFIG,
+    type CatalogTabConfig,
+    type CatalogTabId,
+  } from '../config';
   import { PLACEHOLDER_IMAGE_DATA_URL } from '../utils/drive';
   import { fetchCatalogCars, formatPrice, type CarItem } from '../utils/sheets';
 
   type SortMode = 'default' | 'price-asc' | 'price-desc' | 'az';
+  type TabLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
 
-  // Estado de la aplicación
-  let allCars: CarItem[] = [];
-  let selectedIds = new Set<number>();
+  interface TabRuntimeState {
+    status: TabLoadStatus;
+    items: CarItem[];
+    error: string;
+  }
+
+  interface SelectedEntry {
+    key: string;
+    tab: CatalogTabConfig;
+    car: CarItem;
+  }
+
+  // Estado por pestaña
+  const tabStates: Record<CatalogTabId, TabRuntimeState> = {
+    autos: { status: 'idle', items: [], error: '' },
+    especiales: { status: 'idle', items: [], error: '' },
+    accesorios: { status: 'idle', items: [], error: '' },
+  };
+
+  let activeTabId: CatalogTabId = 'autos';
+  let selectedKeys = new Set<string>();
   let activeBrand = 'Todos';
   let searchQuery = '';
   let sortMode: SortMode = 'default';
-  let activeLightboxCarId: number | null = null;
+  let activeLightboxKey: string | null = null;
 
   // Referencias al DOM
+  const catalogTabsEl = document.getElementById('catalog-tabs');
+  const heroTitle = document.getElementById('hero-title');
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  const heroPanelLabel = document.getElementById('hero-panel-label');
   const availableCountText = document.getElementById('available-count-text');
   const heroTotalCount = document.getElementById('hero-total-count');
   const heroBrandsCount = document.getElementById('hero-brands-count');
   const heroOpenCartBtn = document.getElementById('hero-open-cart-btn');
+  const filterBar = document.getElementById('filter-bar');
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
   const clearSearchBtn = document.getElementById('clear-search-btn');
   const searchKbdHint = document.getElementById('search-kbd-hint');
@@ -613,6 +732,10 @@
   const errorState = document.getElementById('error-state');
   const errorMessage = document.getElementById('error-message');
   const retryBtn = document.getElementById('retry-btn');
+  const emptySheetState = document.getElementById('empty-sheet-state');
+  const emptySheetTitle = document.getElementById('empty-sheet-title');
+  const emptySheetDescription = document.getElementById('empty-sheet-description');
+  const emptySheetBackBtn = document.getElementById('empty-sheet-back-btn');
   const emptyState = document.getElementById('empty-state');
   const emptyResetBtn = document.getElementById('empty-reset-btn');
   const carsGrid = document.getElementById('cars-grid');
@@ -645,6 +768,14 @@
   const lightboxToggleBtn = document.getElementById('lightbox-toggle-btn');
   const lightboxWhatsappLink = document.getElementById('lightbox-whatsapp-link') as HTMLAnchorElement | null;
 
+  function makeItemKey(tabId: CatalogTabId, carId: number): string {
+    return `${tabId}:${carId}`;
+  }
+
+  function getTabConfig(tabId: CatalogTabId): CatalogTabConfig {
+    return CATALOG_TABS.find((t) => t.id === tabId) ?? CATALOG_TABS[0];
+  }
+
   function escapeHtml(text: string): string {
     const div = document.createElement('div');
     div.textContent = text;
@@ -663,14 +794,19 @@
     }
   }
 
-  function loadStoredSelection(): number[] {
+  function loadStoredSelection(): string[] {
     try {
       const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is number => typeof id === 'number')
-        : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .map((entry) => {
+          if (typeof entry === 'number') return makeItemKey('autos', entry);
+          if (typeof entry === 'string' && entry.includes(':')) return entry;
+          return null;
+        })
+        .filter((v): v is string => v !== null);
     } catch {
       return [];
     }
@@ -678,28 +814,48 @@
 
   function saveSelection(): void {
     try {
-      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify([...selectedIds]));
+      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify([...selectedKeys]));
     } catch {
       // Ignorar errores de cuota o modo privado
     }
   }
 
-  function getSelectedCars(): CarItem[] {
-    return allCars.filter((car) => selectedIds.has(car.id));
+  function findEntryByKey(key: string): SelectedEntry | null {
+    const [tabIdRaw, idRaw] = key.split(':');
+    const tab = CATALOG_TABS.find((t) => t.id === tabIdRaw);
+    const id = Number(idRaw);
+    if (!tab || !Number.isFinite(id)) return null;
+    const car = tabStates[tab.id].items.find((c) => c.id === id);
+    if (!car) return null;
+    return { key, tab, car };
   }
 
-  function computeSubtotal(cars: CarItem[]): number {
-    return cars.reduce((sum, car) => sum + (car.price ?? 0), 0);
+  function getSelectedEntries(): SelectedEntry[] {
+    const entries: SelectedEntry[] = [];
+    for (const tab of CATALOG_TABS) {
+      for (const car of tabStates[tab.id].items) {
+        const key = makeItemKey(tab.id, car.id);
+        if (selectedKeys.has(key)) {
+          entries.push({ key, tab, car });
+        }
+      }
+    }
+    return entries;
   }
 
-  function buildWhatsAppUrl(cars: CarItem[]): string {
+  function computeSubtotal(entries: SelectedEntry[]): number {
+    return entries.reduce((sum, entry) => sum + (entry.car.price ?? 0), 0);
+  }
+
+  function buildWhatsAppUrl(entries: SelectedEntry[]): string {
     const cleanPhone = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
-    const lines = cars.map((car) => {
+    const lines = entries.map(({ tab, car }) => {
+      const sectionPrefix = tab.id === 'autos' ? '' : `[${tab.label}] `;
       const priceSuffix =
         CONFIG.SHOW_PRICES && car.price !== null
           ? ` (${formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)})`
           : '';
-      return `- ${car.ref} ${car.model}${priceSuffix}`;
+      return `- ${sectionPrefix}${car.ref} ${car.model}${priceSuffix}`;
     });
 
     const parts = [
@@ -709,7 +865,7 @@
     ];
 
     if (CONFIG.SHOW_PRICES) {
-      const subtotal = computeSubtotal(cars);
+      const subtotal = computeSubtotal(entries);
       parts.push(`Total estimado: ${formatPrice(subtotal, CONFIG.CURRENCY_SYMBOL)}`);
     }
 
@@ -719,11 +875,84 @@
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
   }
 
+  function updateTabBarUI(): void {
+    if (!catalogTabsEl) return;
+
+    catalogTabsEl.querySelectorAll<HTMLButtonElement>('[data-catalog-tab]').forEach((btn) => {
+      const tabId = btn.dataset.catalogTab as CatalogTabId;
+      const isActive = tabId === activeTabId;
+      btn.setAttribute('aria-selected', String(isActive));
+
+      btn.className = `catalog-tab-btn inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:px-5 sm:text-sm ${
+        isActive
+          ? 'bg-[#181C19] text-white shadow-xs'
+          : 'text-[#667067] hover:bg-[#F3F5F0] hover:text-[#181C19]'
+      }`;
+
+      const badge = btn.querySelector<HTMLElement>('[data-tab-count]');
+      if (badge) {
+        const state = tabStates[tabId];
+        badge.textContent = state.status === 'loaded' ? String(state.items.length) : state.status === 'error' ? '!' : '--';
+        badge.className = `rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums ${
+          isActive ? 'bg-white/18 text-white' : 'bg-[#EFF2EC] text-[#667067]'
+        }`;
+      }
+    });
+  }
+
+  function updateHeroForActiveTab(): void {
+    const tab = getTabConfig(activeTabId);
+    const state = tabStates[activeTabId];
+
+    if (heroTitle) heroTitle.textContent = tab.heroTitle;
+    if (heroSubtitle) heroSubtitle.textContent = tab.heroSubtitle;
+    if (heroPanelLabel) heroPanelLabel.textContent = tab.label;
+    if (searchInput) searchInput.placeholder = tab.searchPlaceholder;
+
+    if (quickSearchChips) {
+      quickSearchChips.innerHTML = `
+        <span class="mr-1 text-xs font-medium text-[#667067]">Búsquedas rápidas:</span>
+        ${tab.quickSearches
+          .map(
+            (term) => `
+              <button
+                type="button"
+                data-quick-search="${escapeHtml(term)}"
+                class="quick-search-chip rounded-full border border-[#181C19]/7 bg-[#F3F5F0] px-3.5 py-1.5 text-xs font-medium text-[#181C19] transition hover:border-[#181C19] hover:bg-[#181C19] hover:text-white"
+              >
+                ${escapeHtml(term)}
+              </button>
+            `
+          )
+          .join('')}
+      `;
+    }
+
+    if (state.status === 'loaded') {
+      const count = state.items.length;
+      if (availableCountText) {
+        availableCountText.textContent = `${count} ${
+          count === 1 ? 'disponible' : 'disponibles'
+        } en ${tab.label}`;
+      }
+      if (heroTotalCount) heroTotalCount.textContent = String(count);
+    } else if (state.status === 'loading') {
+      if (availableCountText) availableCountText.textContent = `Cargando ${tab.label}...`;
+      if (heroTotalCount) heroTotalCount.textContent = '--';
+      if (heroBrandsCount) heroBrandsCount.textContent = '--';
+    } else if (state.status === 'error') {
+      if (availableCountText) availableCountText.textContent = 'Sin conexión al inventario';
+      if (heroTotalCount) heroTotalCount.textContent = '0';
+      if (heroBrandsCount) heroBrandsCount.textContent = '0';
+    }
+  }
+
   function buildBrandChips(): void {
     if (!brandChipsEl) return;
+    const items = tabStates[activeTabId].items;
 
     const counts = new Map<string, number>();
-    for (const car of allCars) {
+    for (const car of items) {
       counts.set(car.vehicleBrand, (counts.get(car.vehicleBrand) ?? 0) + 1);
     }
 
@@ -740,7 +969,7 @@
     brandChipsEl.innerHTML = chips
       .map((brand) => {
         const isActive = brand === activeBrand;
-        const count = brand === 'Todos' ? allCars.length : counts.get(brand) ?? 0;
+        const count = brand === 'Todos' ? items.length : counts.get(brand) ?? 0;
         const activeClasses = isActive
           ? 'border-[#181C19] bg-[#181C19] text-white shadow-xs'
           : 'border-[#181C19]/8 bg-white/95 text-[#181C19] hover:border-[#4B6352]';
@@ -762,9 +991,10 @@
   }
 
   function getFilteredCars(): CarItem[] {
+    const items = tabStates[activeTabId].items;
     const q = searchQuery.trim().toLowerCase();
 
-    const filtered = allCars.filter((car) => {
+    const filtered = items.filter((car) => {
       if (activeBrand !== 'Todos' && car.vehicleBrand !== activeBrand) {
         return false;
       }
@@ -798,19 +1028,83 @@
     return sorted;
   }
 
+  function renderActiveTab(): void {
+    const tab = getTabConfig(activeTabId);
+    const state = tabStates[activeTabId];
+
+    updateTabBarUI();
+    updateHeroForActiveTab();
+
+    if (state.status === 'idle' || state.status === 'loading') {
+      skeletonGrid?.classList.remove('hidden');
+      errorState?.classList.add('hidden');
+      emptySheetState?.classList.add('hidden');
+      emptyState?.classList.add('hidden');
+      carsGrid?.classList.add('hidden');
+      carsGrid?.classList.remove('grid');
+      resultsMeta?.classList.add('hidden');
+      resultsMeta?.classList.remove('flex');
+      filterBar?.classList.add('hidden');
+      return;
+    }
+
+    skeletonGrid?.classList.add('hidden');
+
+    if (state.status === 'error') {
+      errorState?.classList.remove('hidden');
+      emptySheetState?.classList.add('hidden');
+      emptyState?.classList.add('hidden');
+      carsGrid?.classList.add('hidden');
+      carsGrid?.classList.remove('grid');
+      resultsMeta?.classList.add('hidden');
+      resultsMeta?.classList.remove('flex');
+      filterBar?.classList.add('hidden');
+      if (errorMessage) errorMessage.textContent = state.error;
+      return;
+    }
+
+    errorState?.classList.add('hidden');
+
+    // Hoja cargada correctamente pero vacía (ej. Hoja 2 o Hoja 3 sin inventario aún)
+    if (state.items.length === 0) {
+      filterBar?.classList.add('hidden');
+      resultsMeta?.classList.add('hidden');
+      resultsMeta?.classList.remove('flex');
+      carsGrid?.classList.add('hidden');
+      carsGrid?.classList.remove('grid');
+      emptyState?.classList.add('hidden');
+      emptySheetState?.classList.remove('hidden');
+
+      if (heroBrandsCount) heroBrandsCount.textContent = '0';
+      if (emptySheetTitle) emptySheetTitle.textContent = tab.emptyTitle;
+      if (emptySheetDescription) emptySheetDescription.textContent = tab.emptyDescription;
+      if (emptySheetBackBtn) {
+        emptySheetBackBtn.classList.toggle('hidden', activeTabId === 'autos');
+        emptySheetBackBtn.classList.toggle('inline-flex', activeTabId !== 'autos');
+      }
+      return;
+    }
+
+    emptySheetState?.classList.add('hidden');
+    filterBar?.classList.remove('hidden');
+    buildBrandChips();
+    renderGrid();
+  }
+
   function renderGrid(): void {
     if (!carsGrid || !emptyState || !resultsMeta || !resultsCountLabel || !clearFiltersBtn) {
       return;
     }
 
+    const items = tabStates[activeTabId].items;
     const filtered = getFilteredCars();
     const isFiltering = activeBrand !== 'Todos' || searchQuery.trim().length > 0;
 
     resultsMeta.classList.remove('hidden');
     resultsMeta.classList.add('flex');
     resultsCountLabel.textContent = isFiltering
-      ? `Mostrando ${filtered.length} de ${allCars.length} piezas disponibles`
-      : `${allCars.length} ${allCars.length === 1 ? 'pieza disponible' : 'piezas disponibles'}`;
+      ? `Mostrando ${filtered.length} de ${items.length} disponibles`
+      : `${items.length} ${items.length === 1 ? 'artículo disponible' : 'artículos disponibles'}`;
 
     clearFiltersBtn.classList.toggle('hidden', !isFiltering);
 
@@ -827,7 +1121,8 @@
 
     carsGrid.innerHTML = filtered
       .map((car) => {
-        const isSelected = selectedIds.has(car.id);
+        const key = makeItemKey(activeTabId, car.id);
+        const isSelected = selectedKeys.has(key);
         const priceHtml = CONFIG.SHOW_PRICES
           ? `<p class="text-lg font-medium tracking-tight text-[#181C19] tabular-nums sm:text-xl" style="font-family: var(--font-display);">${escapeHtml(
               formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
@@ -850,7 +1145,7 @@
           >
             <button
               type="button"
-              data-open-lightbox="${car.id}"
+              data-open-lightbox="${escapeHtml(key)}"
               aria-label="Ver detalles de ${escapeHtml(car.model)}"
               class="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#F1F4EE] text-left focus:outline-none"
             >
@@ -890,7 +1185,7 @@
                 ${priceHtml}
                 <button
                   type="button"
-                  data-toggle-select="${car.id}"
+                  data-toggle-select="${escapeHtml(key)}"
                   class="w-full rounded-full border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] sm:text-[13px] ${btnClasses}"
                 >
                   ${btnLabel}
@@ -902,7 +1197,6 @@
       })
       .join('');
 
-    // Adjuntar manejador onerror seguro sin inline JS
     carsGrid.querySelectorAll<HTMLImageElement>('img[data-fallback-img]').forEach((img) => {
       img.addEventListener(
         'error',
@@ -915,9 +1209,9 @@
   }
 
   function updateCartUI(): void {
-    const selectedCars = getSelectedCars();
-    const count = selectedCars.length;
-    const subtotal = computeSubtotal(selectedCars);
+    const selectedEntries = getSelectedEntries();
+    const count = selectedEntries.length;
+    const subtotal = computeSubtotal(selectedEntries);
 
     if (floatingCartBar && floatingCartCount && floatingCartSubtotal) {
       floatingCartCount.textContent = String(count);
@@ -937,7 +1231,7 @@
 
     if (cartModalSubtitle) {
       cartModalSubtitle.textContent = `${count} ${
-        count === 1 ? 'pieza seleccionada' : 'piezas seleccionadas'
+        count === 1 ? 'artículo seleccionado' : 'artículos seleccionados'
       }`;
     }
 
@@ -947,17 +1241,24 @@
     }
 
     if (cartWhatsappBtn) {
-      cartWhatsappBtn.href = buildWhatsAppUrl(selectedCars);
+      cartWhatsappBtn.href = buildWhatsAppUrl(selectedEntries);
     }
 
     if (cartItemsList) {
-      cartItemsList.innerHTML = selectedCars
-        .map((car) => {
+      cartItemsList.innerHTML = selectedEntries
+        .map(({ key, tab, car }) => {
           const priceStr = CONFIG.SHOW_PRICES
             ? `<p class="text-xs font-semibold text-[#181C19] tabular-nums">${escapeHtml(
                 formatPrice(car.price, CONFIG.CURRENCY_SYMBOL)
               )}</p>`
             : '';
+
+          const tabBadge =
+            tab.id === 'autos'
+              ? ''
+              : `<span class="rounded-full bg-[#EFF2EC] px-2 py-0.5 text-[10px] font-medium text-[#4B6352]">${escapeHtml(
+                  tab.label
+                )}</span>`;
 
           return `
             <li class="flex items-center gap-3 py-3">
@@ -969,16 +1270,17 @@
                 class="h-14 w-14 shrink-0 rounded-2xl border border-[#181C19]/6 bg-[#F1F4EE] object-cover"
               />
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[11px] font-semibold text-[#4B6352]">${escapeHtml(car.ref)}</span>
                   <span class="truncate text-[11px] text-[#667067]">${escapeHtml(car.vehicleBrand)}</span>
+                  ${tabBadge}
                 </div>
                 <p class="truncate text-sm font-semibold text-[#181C19]">${escapeHtml(car.model)}</p>
                 ${priceStr}
               </div>
               <button
                 type="button"
-                data-remove-cart="${car.id}"
+                data-remove-cart="${escapeHtml(key)}"
                 aria-label="Quitar ${escapeHtml(car.model)}"
                 class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#667067] transition hover:bg-[#F7E9E2] hover:text-[#C25E3C]"
               >
@@ -1001,9 +1303,9 @@
     }
   }
 
-  function syncLightboxButton(car: CarItem): void {
+  function syncLightboxButton(key: string): void {
     if (!lightboxToggleBtn) return;
-    const isSelected = selectedIds.has(car.id);
+    const isSelected = selectedKeys.has(key);
     lightboxToggleBtn.textContent = isSelected
       ? '✓ En tu selección (Quitar)'
       : '+ Agregar a mi selección';
@@ -1012,11 +1314,12 @@
       : 'w-full rounded-full bg-[#181C19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4B6352]';
   }
 
-  function openLightbox(carId: number): void {
-    const car = allCars.find((c) => c.id === carId);
-    if (!car || !lightboxModal) return;
+  function openLightbox(key: string): void {
+    const entry = findEntryByKey(key);
+    if (!entry || !lightboxModal) return;
 
-    activeLightboxCarId = car.id;
+    const { car } = entry;
+    activeLightboxKey = key;
 
     if (lightboxImage) {
       lightboxImage.src = car.highResImageUrl;
@@ -1035,10 +1338,10 @@
       lightboxPrice.textContent = formatPrice(car.price, CONFIG.CURRENCY_SYMBOL);
     }
     if (lightboxWhatsappLink) {
-      lightboxWhatsappLink.href = buildWhatsAppUrl([car]);
+      lightboxWhatsappLink.href = buildWhatsAppUrl([entry]);
     }
 
-    syncLightboxButton(car);
+    syncLightboxButton(key);
 
     lightboxModal.classList.remove('hidden');
     lightboxModal.classList.add('flex');
@@ -1047,14 +1350,14 @@
 
   function closeLightbox(): void {
     if (!lightboxModal) return;
-    activeLightboxCarId = null;
+    activeLightboxKey = null;
     lightboxModal.classList.add('hidden');
     lightboxModal.classList.remove('flex');
     document.body.style.overflow = '';
   }
 
   function openCartModal(): void {
-    if (!cartModal || selectedIds.size === 0) return;
+    if (!cartModal || getSelectedEntries().length === 0) return;
     cartModal.classList.remove('hidden');
     cartModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -1067,19 +1370,20 @@
     document.body.style.overflow = '';
   }
 
-  function toggleSelection(carId: number): void {
-    if (selectedIds.has(carId)) {
-      selectedIds.delete(carId);
+  function toggleSelection(key: string): void {
+    if (selectedKeys.has(key)) {
+      selectedKeys.delete(key);
     } else {
-      selectedIds.add(carId);
+      selectedKeys.add(key);
     }
     saveSelection();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
     updateCartUI();
 
-    if (activeLightboxCarId === carId) {
-      const car = allCars.find((c) => c.id === carId);
-      if (car) syncLightboxButton(car);
+    if (activeLightboxKey === key) {
+      syncLightboxButton(key);
     }
   }
 
@@ -1088,65 +1392,104 @@
     searchQuery = '';
     if (searchInput) searchInput.value = '';
     syncSearchControls();
-    buildBrandChips();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      buildBrandChips();
+      renderGrid();
+    }
   }
 
-  async function initCatalog(): Promise<void> {
-    skeletonGrid?.classList.remove('hidden');
-    errorState?.classList.add('hidden');
-    emptyState?.classList.add('hidden');
-    carsGrid?.classList.add('hidden');
+  function switchTab(tabId: CatalogTabId): void {
+    if (activeTabId === tabId) return;
+    activeTabId = tabId;
+    activeBrand = 'Todos';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    syncSearchControls();
 
-    if (availableCountText) {
-      availableCountText.textContent = 'Cargando inventario...';
+    if (tabStates[tabId].status === 'idle') {
+      void loadTab(tabId);
+    } else {
+      renderActiveTab();
+    }
+  }
+
+  async function loadTab(tabId: CatalogTabId): Promise<void> {
+    const tab = getTabConfig(tabId);
+    const state = tabStates[tabId];
+    if (state.status === 'loading') return;
+
+    state.status = 'loading';
+    state.error = '';
+
+    if (activeTabId === tabId) {
+      renderActiveTab();
+    } else {
+      updateTabBarUI();
     }
 
     try {
-      allCars = await fetchCatalogCars(CONFIG.SHEET_CSV_URL);
+      const items = await fetchCatalogCars(tab.csvUrl);
+      state.items = items;
+      state.status = 'loaded';
 
-      // Validar selección persistida contra piezas actualmente en Inventario
-      const validIds = new Set(allCars.map((c) => c.id));
-      const stored = loadStoredSelection().filter((id) => validIds.has(id));
-      selectedIds = new Set(stored);
-      saveSelection();
-
-      skeletonGrid?.classList.add('hidden');
-
-      if (availableCountText) {
-        availableCountText.textContent = `${allCars.length} ${
-          allCars.length === 1 ? 'pieza disponible' : 'piezas disponibles'
-        }`;
+      // Validar selección guardada solo para los artículos de esta pestaña
+      const validKeysForTab = new Set(items.map((c) => makeItemKey(tabId, c.id)));
+      const prefix = `${tabId}:`;
+      let changed = false;
+      for (const key of [...selectedKeys]) {
+        if (key.startsWith(prefix) && !validKeysForTab.has(key)) {
+          selectedKeys.delete(key);
+          changed = true;
+        }
       }
-      if (heroTotalCount) {
-        heroTotalCount.textContent = String(allCars.length);
-      }
+      if (changed) saveSelection();
 
-      buildBrandChips();
-      renderGrid();
+      updateTabBarUI();
+      if (activeTabId === tabId) {
+        renderActiveTab();
+      }
       updateCartUI();
     } catch (err) {
-      skeletonGrid?.classList.add('hidden');
-      errorState?.classList.remove('hidden');
-      if (availableCountText) {
-        availableCountText.textContent = 'Sin conexión al inventario';
-      }
-      if (heroTotalCount) heroTotalCount.textContent = '0';
-      if (heroBrandsCount) heroBrandsCount.textContent = '0';
-      if (errorMessage) {
-        errorMessage.textContent =
-          err instanceof Error
-            ? err.message
-            : 'Ocurrió un error inesperado al cargar la hoja de Google Sheets.';
+      state.status = 'error';
+      state.error =
+        err instanceof Error
+          ? err.message
+          : 'Ocurrió un error inesperado al cargar la hoja de Google Sheets.';
+      updateTabBarUI();
+      if (activeTabId === tabId) {
+        renderActiveTab();
       }
     }
   }
 
+  async function initCatalog(): Promise<void> {
+    selectedKeys = new Set(loadStoredSelection());
+    await loadTab('autos');
+
+    // Precargar Hoja 2 (Piezas especiales) y Hoja 3 (Accesorios) en segundo plano
+    void Promise.allSettled([loadTab('especiales'), loadTab('accesorios')]);
+  }
+
   // Event Listeners
+  catalogTabsEl?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-catalog-tab]');
+    if (!btn) return;
+    const tabId = btn.dataset.catalogTab as CatalogTabId | undefined;
+    if (tabId && tabId in tabStates) {
+      switchTab(tabId);
+    }
+  });
+
+  emptySheetBackBtn?.addEventListener('click', () => {
+    switchTab('autos');
+  });
+
   searchInput?.addEventListener('input', (e) => {
     searchQuery = (e.target as HTMLInputElement).value;
     syncSearchControls();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
   });
 
   clearSearchBtn?.addEventListener('click', () => {
@@ -1156,7 +1499,9 @@
       searchInput.focus();
     }
     syncSearchControls();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
   });
 
   quickSearchChips?.addEventListener('click', (e) => {
@@ -1169,12 +1514,16 @@
       searchInput.focus();
     }
     syncSearchControls();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
   });
 
   sortSelect?.addEventListener('change', (e) => {
     sortMode = (e.target as HTMLSelectElement).value as SortMode;
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
   });
 
   brandChipsEl?.addEventListener('click', (e) => {
@@ -1190,8 +1539,8 @@
       '[data-toggle-select]'
     );
     if (toggleBtn) {
-      const id = Number(toggleBtn.dataset.toggleSelect);
-      if (Number.isFinite(id)) toggleSelection(id);
+      const key = toggleBtn.dataset.toggleSelect;
+      if (key) toggleSelection(key);
       return;
     }
 
@@ -1199,15 +1548,15 @@
       '[data-open-lightbox]'
     );
     if (lightboxBtn) {
-      const id = Number(lightboxBtn.dataset.openLightbox);
-      if (Number.isFinite(id)) openLightbox(id);
+      const key = lightboxBtn.dataset.openLightbox;
+      if (key) openLightbox(key);
     }
   });
 
   clearFiltersBtn?.addEventListener('click', resetFilters);
   emptyResetBtn?.addEventListener('click', resetFilters);
   retryBtn?.addEventListener('click', () => {
-    void initCatalog();
+    void loadTab(activeTabId);
   });
 
   // Lightbox events
@@ -1216,13 +1565,13 @@
     if (e.target === lightboxModal) closeLightbox();
   });
   lightboxToggleBtn?.addEventListener('click', () => {
-    if (activeLightboxCarId !== null) toggleSelection(activeLightboxCarId);
+    if (activeLightboxKey !== null) toggleSelection(activeLightboxKey);
   });
 
   // Cart events
   openCartBtn?.addEventListener('click', openCartModal);
   heroOpenCartBtn?.addEventListener('click', () => {
-    if (selectedIds.size > 0) {
+    if (getSelectedEntries().length > 0) {
       openCartModal();
     } else {
       carsGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1233,9 +1582,11 @@
     if (e.target === cartModal) closeCartModal();
   });
   cartClearBtn?.addEventListener('click', () => {
-    selectedIds.clear();
+    selectedKeys.clear();
     saveSelection();
-    renderGrid();
+    if (tabStates[activeTabId].status === 'loaded' && tabStates[activeTabId].items.length > 0) {
+      renderGrid();
+    }
     updateCartUI();
   });
   cartItemsList?.addEventListener('click', (e) => {
@@ -1243,8 +1594,8 @@
       '[data-remove-cart]'
     );
     if (!removeBtn) return;
-    const id = Number(removeBtn.dataset.removeCart);
-    if (Number.isFinite(id)) toggleSelection(id);
+    const key = removeBtn.dataset.removeCart;
+    if (key) toggleSelection(key);
   });
 
   // Atajos de teclado: "/" enfoca el buscador, "Escape" cierra modales
@@ -1254,7 +1605,7 @@
       document.activeElement?.tagName !== 'INPUT' &&
       document.activeElement?.tagName !== 'TEXTAREA' &&
       document.activeElement?.tagName !== 'SELECT' &&
-      activeLightboxCarId === null
+      activeLightboxKey === null
     ) {
       e.preventDefault();
       searchInput?.focus();
@@ -1262,7 +1613,7 @@
     }
 
     if (e.key === 'Escape') {
-      if (activeLightboxCarId !== null) closeLightbox();
+      if (activeLightboxKey !== null) closeLightbox();
       else closeCartModal();
     }
   });
