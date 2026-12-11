@@ -2,13 +2,13 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
 }
 
 @layer base {
   html {
-    background-color: #EBEEE8;
-    color: #181C19;
+    background-color: #EAEEE6;
+    color: #162019;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -16,33 +16,96 @@
   body {
     font-family: var(--font-sans);
     min-height: 100dvh;
-    background-color: #EBEEE8;
+    background-color: #EAEEE6;
     background-image:
-      radial-gradient(circle at 18% 0%, rgba(164, 184, 161, 0.24) 0%, transparent 46%),
-      radial-gradient(circle at 86% 12%, rgba(125, 149, 126, 0.16) 0%, transparent 42%);
+      radial-gradient(circle at 16% 0%, rgba(138, 165, 141, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 88% 8%, rgba(200, 155, 60, 0.1) 0%, transparent 38%);
     background-attachment: fixed;
   }
 
   :focus-visible {
-    outline: 2px solid #4B6352;
+    outline: 2px solid #36503E;
     outline-offset: 2px;
   }
 }
 
-/* Superficie de tarjeta blanca suave estilo OS */
+/* Cinta superior sutil estilo caja de regalo */
+.gift-top-trim {
+  background: linear-gradient(
+    90deg,
+    #7E151C 0%,
+    #AD232C 26%,
+    #C89B3C 50%,
+    #AD232C 74%,
+    #7E151C 100%
+  );
+}
+
+/* Superficie de tarjeta blanca suave estilo boutique */
 .os-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(24, 28, 25, 0.06);
-  box-shadow: 0 10px 30px -12px rgba(34, 48, 38, 0.08), 0 1px 2px rgba(34, 48, 38, 0.03);
+  border: 1px solid rgba(22, 32, 25, 0.07);
+  box-shadow: 0 10px 28px -14px rgba(24, 38, 28, 0.09), 0 1px 2px rgba(24, 38, 28, 0.03);
 }
 
-/* Panel destacado en degradado salvia-eucalipto */
+/* Tarjeta seleccionada para bolsa de regalo */
+.os-card--gift-selected {
+  border-color: rgba(200, 155, 60, 0.65);
+  box-shadow:
+    0 12px 28px -12px rgba(174, 126, 36, 0.28),
+    0 0 0 1px rgba(200, 155, 60, 0.32);
+}
+
+/* Panel destacado en pino invernal con borde dorado sutil */
 .sage-panel {
-  background: linear-gradient(165deg, #5F7362 0%, #788C79 48%, #96A993 100%);
-  box-shadow: 0 18px 40px -18px rgba(58, 76, 61, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: linear-gradient(160deg, #24382B 0%, #36503E 52%, #4B6652 100%);
+  box-shadow:
+    0 18px 42px -18px rgba(24, 42, 30, 0.5),
+    inset 0 1px 0 rgba(235, 206, 138, 0.24);
 }
 
-/* Scrollbar discreto para chips horizontales en móvil */
+/* Listón satinado carmesí con filo dorado */
+.gift-ribbon-satin {
+  background: linear-gradient(135deg, #8F1820 0%, #BA2630 48%, #8A161E 100%);
+  border-color: rgba(233, 199, 123, 0.72);
+  box-shadow: 0 4px 12px -4px rgba(20, 12, 12, 0.38);
+}
+
+/* Listón diagonal de esquina en la foto del auto */
+.card-corner-ribbon {
+  position: absolute;
+  top: 11px;
+  right: -29px;
+  width: 98px;
+  height: 20px;
+  transform: rotate(45deg);
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8F1820 0%, #C22B35 48%, #86151D 100%);
+  border-top: 1px solid rgba(238, 206, 132, 0.78);
+  border-bottom: 1px solid rgba(238, 206, 132, 0.78);
+  box-shadow: 0 2px 6px rgba(22, 32, 25, 0.2);
+  color: #F6DF9E;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.card-corner-ribbon--selected {
+  background: linear-gradient(135deg, #AE7E24 0%, #E0BA63 50%, #A3741E 100%);
+  border-top-color: rgba(255, 248, 225, 0.88);
+  border-bottom-color: rgba(255, 248, 225, 0.88);
+  color: #1C2A20;
+}
+
+/* Pista horizontal de carruseles por marca */
+.carousel-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar discreto para chips y carruseles */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -51,7 +114,7 @@
   scrollbar-width: none;
 }
 
-/* Animación skeleton shimmer en tema salvia claro */
+/* Animación skeleton shimmer en tema pino claro */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -64,9 +127,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #E7ECE4 25%,
-    #F3F6F1 50%,
-    #E7ECE4 75%
+    #E4EAE0 25%,
+    #F2F5F0 50%,
+    #E4EAE0 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite linear;
@@ -74,6 +137,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   html {
+    scroll-behavior: auto;
+  }
+  .carousel-track {
     scroll-behavior: auto;
   }
   .skeleton-shimmer {

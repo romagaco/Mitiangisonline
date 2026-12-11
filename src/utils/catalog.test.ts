@@ -5,7 +5,8 @@ import {
   getDriveImageUrl,
   PLACEHOLDER_IMAGE_DATA_URL,
 } from './drive';
-import { parseBrandInfo, parseCatalogCsv, parsePrice } from './sheets';
+import { parseBrandInfo, parseCatalogCsv, parsePrice, type CarItem } from './sheets';
+import { groupCarsIntoBrandShelves } from './grouping';
 
 describe('drive utils', () => {
   it('extracts file ID from /file/d/ links', () => {
@@ -122,5 +123,99 @@ describe('sheets utils', () => {
     ]);
     expect(CATALOG_TABS[1].csvUrl).toContain('sheet=Hoja%202');
     expect(CATALOG_TABS[2].csvUrl).toContain('sheet=Hoja%203');
+  });
+});
+
+function makeCar(id: number, vehicleBrand: string, model = `Modelo ${id}`): CarItem {
+  return {
+    id,
+    ref: `#${id}`,
+    rawBrand: `Hot Wheels (${vehicleBrand})`,
+    manufacturer: 'Hot Wheels',
+    vehicleBrand,
+    model,
+    year: '2024',
+    price: 30,
+    priceRaw: 'Q30.00',
+    driveUrl: '',
+    imageUrl: '',
+    highResImageUrl: '',
+    status: 'inventario',
+  };
+}
+
+describe('brand shelf grouping', () => {
+  it('consolidates 1-car tail brands and Otros into a single mixed shelf while sorting top brands by count', () => {
+    const cars: CarItem[] = [
+      makeCar(1, 'Porsche'),
+      makeCar(2, 'Porsche'),
+      makeCar(3, 'Porsche'),
+      makeCar(4, 'Nissan'),
+      makeCar(5, 'Nissan'),
+      makeCar(6, 'Ferrari'),
+      makeCar(7, 'Ferrari'),
+      makeCar(8, 'Honda'),
+      makeCar(9, 'Mazda'),
+      makeCar(10, 'Subaru'),
+      makeCar(11, 'Otros'),
+      makeCar(12, 'Otros'),
+    ];
+
+    const shelves = groupCarsIntoBrandShelves(cars);
+    expect(shelves.map((s) => s.title)).toEqual([
+      'Porsche',
+      'Ferrari',
+      'Nissan',
+      'Piezas únicas y otras marcas',
+    ]);
+    expect(shelves[0].items).toHaveLength(3);
+    expect(shelves[0].brandFilter).toBe('Porsche');
+    expect(shelves[0].isMixedGroup).toBe(false);
+
+    const mixed = shelves[3];
+    expect(mixed.isMixedGroup).toBe(true);
+    expect(mixed.brandFilter).toBeNull();
+    expect(mixed.items).toHaveLength(5);
+    expect(mixed.subtitle).toBe('4 marcas · 5 disponibles');
+  });
+
+  it('keeps dedicated shelves when a small tab has 5 or fewer named brands even with 1 car each', () => {
+    const cars: CarItem[] = [
+      makeCar(1, 'Porsche'),
+      makeCar(2, 'Ferrari'),
+      makeCar(3, 'Honda'),
+    ];
+
+    const shelves = groupCarsIntoBrandShelves(cars);
+    expect(shelves.map((s) => s.title)).toEqual(['Ferrari', 'Honda', 'Porsche']);
+    expect(shelves.every((s) => !s.isMixedGroup)).toBe(true);
+  });
+
+  it('does not label a single leftover brand as Otras marcas', () => {
+    const cars: CarItem[] = [
+      makeCar(1, 'Porsche'),
+      makeCar(2, 'Porsche'),
+      makeCar(3, 'Nissan'),
+      makeCar(4, 'Nissan'),
+      makeCar(5, 'Ferrari'),
+      makeCar(6, 'Ferrari'),
+      makeCar(7, 'Honda'),
+      makeCar(8, 'Honda'),
+      makeCar(9, 'BMW'),
+      makeCar(10, 'BMW'),
+      makeCar(11, 'Mazda'),
+    ];
+
+    const shelves = groupCarsIntoBrandShelves(cars);
+    expect(shelves.map((s) => s.title)).toEqual([
+      'BMW',
+      'Ferrari',
+      'Honda',
+      'Nissan',
+      'Porsche',
+      'Mazda',
+    ]);
+    expect(shelves[5].isMixedGroup).toBe(false);
+    expect(shelves[5].brandFilter).toBe('Mazda');
   });
 });

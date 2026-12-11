@@ -26,13 +26,35 @@ import { CONFIG } from '../config';
       </div>
 
       <div>
-        <span
-          class="block text-base font-semibold tracking-tight text-[#181C19] sm:text-lg"
-          style="font-family: var(--font-display);"
-        >
-          {CONFIG.STORE_NAME}
-        </span>
-        <span class="block text-xs text-[#667067]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="block text-base font-semibold tracking-tight text-[#162019] sm:text-lg"
+            style="font-family: var(--font-display);"
+          >
+            {CONFIG.STORE_NAME}
+          </span>
+          <span
+            class="inline-flex items-center gap-1 rounded-full border border-[#AD232C]/20 bg-[#AD232C]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#8F1820]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-3 w-3 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M12 7c-1.8-3-5.5-3.2-6-1-.5 2 2.4 3.5 6 3.5 3.6 0 6.5-1.5 6-3.5-.5-2.2-4.2-2-6 1Z" />
+              <path d="M12 9.5 8.5 16" />
+              <path d="M12 9.5 15.5 16" />
+            </svg>
+            <span>Edición Regalo</span>
+          </span>
+        </div>
+        <span class="block text-xs text-[#626D64]">
           Hot Wheels y Matchbox 1/64
         </span>
       </div>
